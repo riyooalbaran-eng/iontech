@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IONTECH | Smartphones & Technology</title>
+
+<style>
+:root {
+  --cream: #f7f5f0;
+  --paper: #fffefa;
+  --ink: #242522;
+  --muted: #777970;
+  --line: #e7e4dc;
+  --accent: #9a8b73;
+  --dark: #292b28;
+  --gold: #b59a76;
+  --shadow: 0 15px 40px #2d282014;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  animation: fade .7s;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-16px) rotate(-6deg); }
+}
+
+@keyframes float2 {
+  50% { transform: translate(65px, 5px) rotate(7deg); }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fffefaed;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1320px;
+  margin: auto;
+  padding: 18px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.logo {
+  font: 29px Georgia;
+  letter-spacing: 5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+}
+
+nav a:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: .3s;
+}
+
+nav a:hover:after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.icon-btn:hover {
+  background: var(--dark);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--gold);
+  color: white;
+  border-radius: 20px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+}
+
+.promo-strip {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 11px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.promo-strip span {
+  color: #d3b98f;
+}
+
+/* HERO SECTION */
+
+.hero {
+  max-width: 1320px;
+  margin: auto;
+  padding: 75px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  min-height: 540px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.hero h1 {
+  font: clamp(48px, 6vw, 82px)/1.08 Georgia;
+  margin: 23px 0;
+  animation: rise .8s;
+}
+
+.hero h1 span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero p {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.btn,
+.secondary-btn {
+  display: inline-block;
+  padding: 16px 25px;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn {
+  background: var(--dark);
+  color: white;
+  border: 1px solid var(--dark);
+}
+
+.btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  border: 1px solid var(--accent);
+  color: var(--ink);
+}
+
+.secondary-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.hero-art {
+  min-height: 430px;
+  background: linear-gradient(
+    135deg,
+    #e7dfd1,
+    #f8f5ee 55%,
+    #d7cbb9
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-art:before {
+  content: "IONTECH";
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font: 12px Georgia;
+  letter-spacing: 5px;
+  color: #8f806b;
+}
+
+.phone {
+  width: 150px;
+  height: 295px;
+  border: 7px solid #34332f;
+  border-radius: 29px;
+  background: linear-gradient(
+    145deg,
+    #c9c0b0,
+    #f7f4ed 55%,
+    #9d9c91
+  );
+  box-shadow: 15px 20px 40px #0003;
+  position: relative;
+  animation: float 5s infinite;
+}
+
+.phone:before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45px;
+  height: 8px;
+  background: #282a29;
+  border-radius: 8px;
+}
+
+.phone:after {
+  content: "";
+  position: absolute;
+  inset: 45px 15px 18px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #f7f3e9,
+    #a79c88 50%,
+    #d9d2c5
+  );
+}
+
+.phone.second {
+  width: 135px;
+  height: 265px;
+  animation: float2 5s infinite;
+}
+
+.hero-note {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  font: 18px Georgia;
+  color: #645747;
+}
+
+/* INTRODUCTION */
+
+.home-intro {
+  max-width: 1320px;
+  margin: auto;
+  padding: 25px 35px 55px;
+  text-align: center;
+}
+
+.home-intro h2,
+.section h2,
+.about h2 {
+  font: 400 42px Georgia;
+  margin: 12px 0;
+}
+
+.home-intro p {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* CATEGORY CARDS */
+
+.category-section {
+  max-width: 1320px;
+  margin: auto;
+  padding: 25px 35px 55px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.category-card {
+  min-height: 205px;
+  padding: 23px;
+  background: linear-gradient(145deg, #e9e1d4, #f9f6ef);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  transition: .4s;
+}
+
+.category-card:nth-child(2) {
+  background: linear-gradient(145deg, #dedbd3, #f5f1e9);
+}
+
+.category-card:nth-child(3) {
+  background: linear-gradient(145deg, #e5d9cc, #f7f0e7);
+}
+
+.category-card:nth-child(4) {
+  background: linear-gradient(145deg, #dedbd2, #f3eee4);
+}
+
+.category-card:nth-child(5) {
+  background: linear-gradient(145deg, #e5e0d5, #f8f5ed);
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.category-number {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.category-icon {
+  position: absolute;
+  right: 20px;
+  top: 30px;
+  font: 66px Georgia;
+  color: #64554138;
+  transition: .4s;
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.category-card h3 {
+  font: 24px Georgia;
+  margin: 0 0 7px;
+}
+
+.category-card p {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #777064;
+  margin: 0;
+}
+
+/* BRAND SHOWCASE */
+
+.brand-showcase {
+  background: #eee9df;
+  padding: 45px 25px;
+  margin: 15px 0 25px;
+  text-align: center;
+}
+
+.brand-showcase h2 {
+  font: 34px Georgia;
+  font-weight: 400;
+}
+
+.brand-logos {
+  max-width: 1050px;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.brand-logo-text {
+  font: 23px Georgia;
+  color: #746957;
+}
+
+/* SHOP SECTION */
+
+.section {
+  max-width: 1320px;
+  margin: auto;
+  padding: 60px 35px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-head p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  outline: none;
+  color: var(--ink);
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+  border-color: var(--gold);
+}
+
+.brand-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.brand-chip {
+  padding: 12px 22px;
+  border: 1px solid #dcd5c9;
+  background: transparent;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.brand-chip:hover,
+.brand-chip.active {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+  transform: translateY(-2px);
+}
+
+/* PRODUCT GRID */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.product {
+  background: var(--paper);
+  border: 1px solid #eee8df;
+  padding: 15px;
+  min-width: 0;
+  transition: .4s;
+  animation: rise .5s;
+}
+
+.product:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.product-visual {
+  height: 210px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.device {
+  width: 88px;
+  height: 165px;
+  border: 5px solid #33332f;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    #c7c2b8,
+    #f6f3ec 55%,
+    #aaa99e
+  );
+  position: relative;
+  box-shadow: 12px 15px 22px #0003;
+  transition: .4s;
+}
+
+.device:before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 6px;
+  background: #343633;
+  border-radius: 8px;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.camera {
+  position: absolute;
+  top: 12px;
+  left: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid #555;
+  background: #303331;
+  box-shadow: 0 0 0 3px #777;
+}
+
+.product:hover .device {
+  transform: scale(1.07) rotate(-3deg);
+}
+
+.product small {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.product h3 {
+  font: 20px Georgia;
+  margin: 10px 0;
+}
+
+.product p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.product label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #777064;
+  margin: 13px 0 8px;
+}
+
+
+
+/* CLICKABLE PRODUCT MODEL NAME */
+.product-name-button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color .25s;
+}
+
+.product-name-button:hover {
+  color: var(--gold);
+}
+
+.product-name-button:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* CIRCULAR COLOR SWATCHES */
+
+.color-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #ddd7ce;
+  padding: 2px;
+  background: transparent;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.color-option:hover {
+  transform: scale(1.18);
+}
+
+.color-option.active {
+  border-color: var(--dark);
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.color-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid #0002;
+}
+
+.selected-color-name {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 9px 0;
+  min-height: 13px;
+}
+
+.product select {
+  width: 100%;
+  padding: 12px;
+  background: #fcfaf6;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink);
+  outline: none;
+}
+
+.price-row {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  font: 17px Georgia;
+  font-weight: bold;
+}
+
+.product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.add,
+.buy {
+  padding: 12px 5px;
+  font-size: 9px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .3s;
+  border: 1px solid var(--dark);
+}
+
+.add {
+  background: var(--dark);
+  color: white;
+}
+
+.buy {
+  background: transparent;
+  color: var(--dark);
+}
+
+.add:hover,
+.buy:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* PROMOTIONAL BANNER */
+
+.promo-banner {
+  max-width: 1250px;
+  margin: 35px auto 60px;
+  padding: 48px 45px;
+  background: linear-gradient(110deg, #ded2bf, #f5efe4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.promo-banner h2 {
+  font: clamp(30px, 4vw, 45px) Georgia;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.promo-banner p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #746b5e;
+}
+
+/* BENEFITS */
+
+.benefits-section {
+  max-width: 1320px;
+  margin: auto;
+  padding: 45px 35px 75px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.benefit {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 30px;
+  transition: .35s;
+}
+
+.benefit:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+}
+
+.benefit-icon {
+  font-size: 25px;
+  color: var(--gold);
+}
+
+.benefit h3 {
+  font: 22px Georgia;
+  font-weight: 400;
+}
+
+.benefit p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* ABOUT AND FOOTER */
+
+.about {
+  background: #eae2d6;
+  padding: 85px 25px;
+}
+
+.about-inner {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about p {
+  color: #756d62;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer {
+  background: #292824;
+  color: #ede6da;
+  padding: 35px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* MODALS */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #1c1a1790;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal {
+  background: var(--paper);
+  width: min(460px, 100%);
+  padding: 30px;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 60px #0003;
+  animation: modalIn .35s;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal h2 {
+  font: 30px Georgia;
+  font-weight: 400;
+}
+
+.close {
+  border: 0;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  padding: 20px 0;
+}
+
+.form {
+  display: grid;
+  gap: 13px;
+}
+
+.form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--line);
+  outline: none;
+}
+
+.form input:focus {
+  border-color: var(--gold);
+}
+
+.form button {
+  padding: 15px;
+  background: var(--dark);
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: var(--gold);
+}
+
+.notice,
+.empty {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.empty {
+  text-align: center;
+  padding: 20px;
+}
+
+
+/* PHONE DETAILS POPUP - ADDITIONAL STYLES */
+.product-visual {
+  cursor: pointer;
+}
+
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+}
+
+.details-modal {
+  width: min(760px, 100%);
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: minmax(180px,  .9fr) 1.1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.details-image {
+  min-height: 260px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.details-image img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  padding: 15px;
+}
+
+.details-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.details-spec {
+  background: #f5f0e7;
+  padding: 12px;
+  min-width: 0;
+}
+
+.details-spec small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.details-spec strong {
+  font-size: 12px;
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+
+.details-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+@media(max-width:600px) {
+  .details-layout { grid-template-columns: 1fr; }
+  .details-image { min-height: 210px; }
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1000px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width:800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 50px 25px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-banner {
+    margin: 25px 15px 50px;
+    padding: 32px 25px;
+  }
+}
+
+@media(max-width:600px) {
+  .nav {
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+
+  .nav nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
+  nav a {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .icon-btn {
+    width: 37px;
+    height: 37px;
+  }
+
+  .hero {
+    padding: 40px 18px;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .hero-art {
+    min-height: 285px;
+  }
+
+  .home-intro {
+    padding: 20px 18px 40px;
+  }
+
+  .home-intro h2,
+  .section h2 {
+    font-size: 32px;
+  }
+
+  .category-section,
+  .benefits-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .category-card {
+    min-height: 165px;
+    padding: 16px;
+  }
+
+  .category-card h3 {
+    font-size: 19px;
+  }
+
+  .category-icon {
+    font-size: 48px;
+  }
+
+  .section {
+    padding: 42px 14px;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    width: 100%;
+  }
+
+  .products {
+    gap: 9px;
+  }
+
+  .product {
+    padding: 9px;
+  }
+
+  .product-visual {
+    height: 145px;
+  }
+
+  .product h3 {
+    font-size: 17px;
+  }
+
+  .product-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .price {
+    font-size: 14px;
+  }
+
+  .brand-logo-text {
+    font-size: 19px;
+  }
+
+  .promo-banner {
+    display: block;
+  }
+
+  .promo-banner .btn {
+    margin-top: 14px;
+  }
+
+  .about h2 {
+    font-size: 32px;
+  }
+}
+
+@media(max-width:370px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="promo-strip">
+  DISCOVER YOUR NEXT SMARTPHONE
+  <span> · EXPLORE THE IONTECH COLLECTION</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#">ION<span>TECH</span></a>
+
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#shop">SHOP</a>
+      <a href="#brands">BRANDS</a>
+      <a href="#about">ABOUT US</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="openLogin()" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="3.5"/>
+          <path d="M5 21c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" onclick="openCart()" aria-label="Cart" title="Shopping cart">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L21 8H6"/>
+          <circle cx="10" cy="20" r="1"/>
+          <circle cx="18" cy="20" r="1"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">SMARTPHONES & TECHNOLOGY</div>
+    <h1>Technology for<br><span>Every Connection.</span></h1>
+    <p>
+      Discover smartphones that fit your lifestyle. Explore thoughtfully
+      selected devices from trusted brands, all in one simple shopping experience.
+    </p>
+
+    <div class="hero-buttons">
+      <a class="btn" href="#shop">EXPLORE PHONES</a>
+      <a class="secondary-btn" href="#categories">DISCOVER BRANDS</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="phone"></div>
+    <div class="phone second"></div>
+    <div class="hero-note">Find your next connection.</div>
+  </div>
+</section>
+
+<section class="home-intro">
+  <div class="eyebrow">WELCOME TO IONTECH</div>
+  <h2>Where Technology Meets Lifestyle</h2>
+  <p>
+    Explore a collection of smartphones designed to keep you connected.
+    Discover your preferred brand, compare models, and find the device
+    that suits your everyday needs.
+  </p>
+</section>
+
+<section class="category-section" id="categories">
+  <div class="eyebrow">EXPLORE OUR COLLECTION</div>
+  <h2 style="font:400 38px Georgia;margin:12px 0">Shop by Category</h2>
+
+  <div class="category-grid">
+    <a href="#shop" class="category-card" onclick="chooseBrand('Apple')">
+      <span class="category-number">01 / COLLECTION</span>
+      <span class="category-icon">A</span>
+      <h3>Apple</h3>
+      <p>EXPLORE IPHONE</p>
+    </a>
+
+    <a href="#shop" class="category-card" onclick="chooseBrand('Samsung')">
+      <span class="category-number">02 / COLLECTION</span>
+      <span class="category-icon">S</span>
+      <h3>Samsung</h3>
+      <p>EXPLORE GALAXY</p>
+    </a>
+
+    <a href="#shop" class="category-card" onclick="chooseBrand('OPPO')">
+      <span class="category-number">03 / COLLECTION</span>
+      <span class="category-icon">O</span>
+      <h3>OPPO</h3>
+      <p>EXPLORE OPPO</p>
+    </a>
+
+    <a href="#shop" class="category-card" onclick="chooseBrand('Xiaomi')">
+      <span class="category-number">04 / COLLECTION</span>
+      <span class="category-icon">X</span>
+      <h3>Xiaomi</h3>
+      <p>EXPLORE XIAOMI</p>
+    </a>
+  </div>
+</section>
+
+<section class="brand-showcase">
+  <div class="eyebrow">OUR FEATURED BRANDS</div>
+  <h2>Technology You Know</h2>
+
+  <div class="brand-logos">
+    <span class="brand-logo-text">SAMSUNG</span>
+    <span class="brand-logo-text">Apple</span>
+    <span class="brand-logo-text">Xiaomi</span>
+    <span class="brand-logo-text">OPPO</span>
+  </div>
+</section>
+
+<section class="promo-banner">
+  <div>
+    <div class="eyebrow">YOUR NEXT DEVICE STARTS HERE</div>
+    <h2>Find the Phone<br>That Fits You.</h2>
+    <p>Explore our collection and discover your next smartphone.</p>
+  </div>
+
+  <a href="#shop" class="btn">SHOP NOW</a>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">THE COLLECTION</div>
+      <h2>Find Your Smartphone</h2>
+    </div>
+    <p>Browse our smartphone selection.</p>
+  </div>
+
+  <div class="toolbar">
+    <input
+      id="search"
+      type="search"
+      placeholder="Search phone model or brand..."
+      oninput="renderProducts()"
+    >
+
+    <select id="sort" onchange="renderProducts()">
+      <option value="default">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+
+    <select id="range" onchange="renderProducts()">
+      <option value="all">All price ranges</option>
+      <option value="Budget">Budget</option>
+      <option value="Midrange">Midrange</option>
+      <option value="Premium">Premium</option>
+    </select>
+  </div>
+
+  <div class="brand-row" id="brands">
+    <button class="brand-chip active" onclick="setBrand('All',this)">All brands</button>
+    <button class="brand-chip" onclick="setBrand('Samsung',this)">Samsung</button>
+    <button class="brand-chip" onclick="setBrand('Xiaomi',this)">Xiaomi</button>
+    <button class="brand-chip" onclick="setBrand('OPPO',this)">OPPO</button>
+    <button class="brand-chip" onclick="setBrand('Vivo',this)">Vivo</button>
+    <button class="brand-chip" onclick="setBrand('Apple',this)">Apple</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="benefits-section">
+  <div class="eyebrow">THE IONTECH EXPERIENCE</div>
+  <h2 style="font:400 38px Georgia;margin:12px 0">Shopping Made Simple</h2>
+
+  <div class="benefits-grid">
+    <div class="benefit">
+      <div class="benefit-icon">◇</div>
+      <h3>Explore More</h3>
+      <p>Browse different smartphone brands and models in one convenient place.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">✧</div>
+      <h3>Choose Your Style</h3>
+      <p>Explore available colors and storage configurations for your preferred device.</p>
+    </div>
+
+    <div class="benefit">
+      <div class="benefit-icon">♡</div>
+      <h3>Easy Shopping</h3>
+      <p>Add products to your cart or proceed directly to checkout using Buy Now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="eyebrow">ABOUT IONTECH</div>
+    <h2>Smart Choices. Better Connections.</h2>
+    <p>
+      IONTECH is a smartphone e-commerce website concept that helps customers
+      explore phone models from popular smartphone brands through a clean,
+      accessible, and responsive interface.
+    </p>
+  </div>
+</section>
+
+<footer>IONTECH · SMARTPHONES & TECHNOLOGY</footer>
+
+<!-- CART MODAL -->
+
+<div class="overlay" id="cartModal">
+  <div class="modal">
+    <div class="modal-top">
+      <h2>Your Cart</h2>
+      <button class="close" onclick="closeModal('cartModal')">&times;</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₱0</span>
+    </div>
+
+    <button class="btn" style="width:100%" onclick="checkout()">
+      PROCEED TO CHECKOUT
+    </button>
+
+    <p class="notice">Demo checkout only. No real payment will be collected.</p>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+
+<div class="overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-top">
+      <h2>Checkout</h2>
+      <button class="close" onclick="closeModal('checkoutModal')">&times;</button>
+    </div>
+
+    <div id="checkoutSummary"></div>
+
+    <form class="form" onsubmit="placeOrder(event)">
+      <input id="customerName" required placeholder="Full name">
+      <input id="customerEmail" type="email" required placeholder="Email address">
+      <input id="customerAddress" required placeholder="Delivery address">
+      <button type="submit">PLACE SAMPLE ORDER</button>
+    </form>
+
+    <p class="notice">
+      Front-end demonstration only. No real payment or delivery booking is processed.
+    </p>
+  </div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+
+<div class="overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-top">
+      <h2>My Account</h2>
+      <button class="close" onclick="closeModal('loginModal')">&times;</button>
+    </div>
+
+    <form class="form" onsubmit="loginDemo(event)">
+      <input type="email" required placeholder="Email address">
+      <input type="password" required minlength="4" placeholder="Password">
+      <button type="submit">SIGN IN</button>
+    </form>
+
+    <p class="notice">
+      Demo account form. Real account authentication is not connected.
+    </p>
+  </div>
+</div>
+
+<!-- PHONE DETAILS MODAL -->
+<div class="overlay" id="productDetailsModal">
+  <div class="modal details-modal">
+    <div class="modal-top">
+      <h2 id="detailsTitle">Phone Details</h2>
+      <button class="close" onclick="closeModal('productDetailsModal')">&times;</button>
+    </div>
+    <div id="productDetailsContent"></div>
+  </div>
+</div>
+
+<script>
+const products = [];
+let nextId = 1;
+
+function addProduct(brand, name, series, colors, variants, range = "Premium") {
+  products.push({
+    id: nextId++,
+    brand,
+    name,
+    series,
+    colors,
+    variants,
+    range
+  });
+}
+
+/* SAMSUNG */
+
+const samsung = [
+["Galaxy A05","A Series",["Black","Silver"],[["4GB + 64GB",5690],["4GB + 128GB",6690]],"Budget"],
+["Galaxy A06","A Series",["Black","Light Blue","Light Green"],[["4GB + 64GB",5290],["4GB + 128GB",6290],["6GB + 128GB 5G",7990]],"Budget"],
+["Galaxy A07 (4G)","A Series",["Black","Green","Light Violet"],[["4GB + 64GB",5290],["4GB + 128GB",5990]],"Budget"],
+["Galaxy A07 (5G)","A Series",["Black","Green","Light Violet"],[["4GB + 64GB",8990],["4GB + 128GB",9990]],"Budget"],
+["Galaxy A15","A Series",["Blue Black","Light Blue","Yellow"],[["4GB/8GB + 128GB",9990],["8GB + 256GB",13990]],"Budget"],
+["Galaxy A16","A Series",["Blue Black","Gray","Gold","Light Green"],[["4GB + 128GB LTE",9990],["8GB + 256GB 5G",13990]],"Budget"],
+["Galaxy S22","S Series",["Phantom Black","White","Green","Pink Gold"],[["8GB + 128GB",45990],["8GB + 256GB",49990]],"Premium"],
+["Galaxy S23","S Series",["Phantom Black","Cream","Green","Lavender"],[["8GB + 128GB",53990],["8GB + 256GB",57990]],"Premium"],
+["Galaxy S24","S Series",["Onyx Black","Marble Gray"],[["8GB + 256GB",53990],["8GB + 512GB",61990]],"Premium"],
+["Galaxy S25","S Series",["Navy","Icy Blue","Silver Shadow"],[["12GB + 256GB",51990],["12GB + 512GB",60990]],"Premium"],
+["Galaxy S26","S Series",["Black","White","Sky Blue","Cobalt Violet"],[["12GB + 256GB",58990],["12GB + 512GB",72990]],"Premium"],
+["Galaxy Z Flip5","Z Series",["Mint","Graphite","Cream","Lavender"],[["8GB + 256GB",64990],["8GB + 512GB",71990]],"Premium"],
+["Galaxy Z Flip6","Z Series",["Blue","Yellow","Mint","Silver Shadow"],[["12GB + 256GB",70990],["12GB + 512GB",78990]],"Premium"],
+["Galaxy Z Flip7","Z Series",["Blue Shadow","Jet Black","Coral Red","Mint"],[["12GB + 256GB",73890],["12GB + 512GB",88390]],"Premium"],
+["Galaxy Z Fold5","Z Series",["Icy Blue","Phantom Black","Cream"],[["12GB + 256GB",98990],["12GB + 512GB",105990],["12GB + 1TB",119990]],"Premium"],
+["Galaxy Z Fold6","Z Series",["Silver Shadow","Pink","Navy","Crafted Black","White"],[["12GB + 256GB",105990],["12GB + 512GB",113990],["12GB + 1TB",130990]],"Premium"]
+];
+
+samsung.forEach(p => addProduct("Samsung", ...p));
+
+/* OPPO */
+
+const oppo = [
+["OPPO A3","A Series",["Starry Purple","Starlight White","Sparkle Black"],[["6GB/8GB + 128GB",8999],["8GB + 256GB",10999]],"Budget"],
+["OPPO A5","A Series",["Mist White","Aurora Green"],[["6GB + 128GB",8999],["8GB + 128GB",9999]],"Budget"],
+["OPPO A6 / 5G","A Series",["Sapphire Blue","Sakura Pink","Ice White"],[["8GB + 128GB",17999],["8GB + 256GB",20999]],"Midrange"],
+["OPPO A15","A Series",["Dynamic Black","Fancy White"],[["2GB + 32GB",5999],["3GB + 64GB",6999]],"Budget"],
+["OPPO A16","A Series",["Crystal Black","Pearl Blue","Space Silver"],[["3GB + 32GB",6999],["4GB + 64GB",7999]],"Budget"],
+["OPPO Reno10","Reno Series",["Silvery Grey","Ice Blue"],[["8GB + 256GB",23999]],"Midrange"],
+["OPPO Reno11","Reno Series",["Wave Green","Rock Grey"],[["12GB + 256GB",24999]],"Midrange"],
+["OPPO Reno12","Reno Series",["Astro Silver","Sunset Pink","Matte Brown"],[["12GB + 256GB",24999]],"Midrange"],
+["OPPO Find X7","Find X Series",["Desert Silver Moon","Smoky Purple","Starry Sky Black"],[["12GB + 256GB",32990],["16GB + 512GB",38990]],"Premium"],
+["OPPO Find X8","Find X Series",["Star Grey","Space Black","Shell Pink"],[["16GB + 512GB",54999]],"Premium"],
+["OPPO Find X9","Find X Series",["Titanium Grey","Space Black"],[["12GB + 512GB",69999],["16GB + 512GB",79999]],"Premium"],
+["OPPO Find X9 Pro","Find X Series",["Silk White","Titanium Charcoal"],[["16GB + 512GB",89999],["16GB + 1TB",99999]],"Premium"],
+["OPPO Find N3","Find N Series",["Champagne Gold","Classic Black"],[["16GB + 512GB",89999]],"Premium"],
+["OPPO Find N5","Find N Series",["Cosmic Black","Misty White"],[["16GB + 512GB",84999]],"Premium"],
+["OPPO Find N6","Find N Series",["Stellar Titanium","Blossom Orange"],[["16GB + 512GB",139999]],"Premium"]
+];
+
+oppo.forEach(p => addProduct("OPPO", ...p));
+
+/* APPLE */
+
+const apple = [
+["iPhone 11","iPhone 11 Series",["Black","White","Purple","Product Red"],[["4GB + 64GB",47990],["4GB + 128GB",50990],["4GB + 256GB",56990]]],
+["iPhone 11 Pro","iPhone 11 Series",["Midnight Green","Space Gray","Silver","Gold"],[["4GB + 64GB",67990],["4GB + 256GB",76990],["4GB + 512GB",89990]]],
+["iPhone 11 Pro Max","iPhone 11 Series",["Midnight Green","Space Gray","Silver","Gold"],[["4GB + 64GB",73990],["4GB + 256GB",82990],["4GB + 512GB",95990]]],
+["iPhone 12","iPhone 12 Series",["Black","White","Blue","Purple"],[["4GB + 64GB",49990],["4GB + 128GB",52990],["4GB + 256GB",58990]]],
+["iPhone 12 mini","iPhone 12 Series",["Black","White","Product Red","Blue"],[["4GB + 64GB",43990],["4GB + 128GB",46990],["4GB + 256GB",52990]]],
+["iPhone 12 Pro","iPhone 12 Series",["Pacific Blue","Graphite","Gold","Silver"],[["6GB + 128GB",62990],["6GB + 256GB",68990],["6GB + 512GB",80990]]],
+["iPhone 12 Pro Max","iPhone 12 Series",["Pacific Blue","Graphite","Gold","Silver"],[["6GB + 128GB",68990],["6GB + 256GB",74990],["6GB + 512GB",86990]]],
+["iPhone 13","iPhone 13 Series",["Midnight","Starlight","Blue","Pink"],[["4GB + 128GB",49990],["4GB + 256GB",57990],["4GB + 512GB",69990]]],
+["iPhone 13 mini","iPhone 13 Series",["Midnight","Starlight","Blue","Pink"],[["4GB + 128GB",42990],["4GB + 256GB",50990],["4GB + 512GB",62990]]],
+["iPhone 13 Pro","iPhone 13 Series",["Graphite","Silver","Sierra Blue","Alpine Green"],[["6GB + 128GB",63990],["6GB + 256GB",70990],["6GB + 512GB",82990],["6GB + 1TB",95990]]],
+["iPhone 13 Pro Max","iPhone 13 Series",["Graphite","Silver","Sierra Blue","Alpine Green"],[["6GB + 128GB",70990],["6GB + 256GB",76990],["6GB + 512GB",88990],["6GB + 1TB",101990]]],
+["iPhone 14","iPhone 14 Series",["Midnight","Purple","Starlight","Blue"],[["6GB + 128GB",56990],["6GB + 256GB",63990],["6GB + 512GB",75990]]],
+["iPhone 14 Plus","iPhone 14 Series",["Midnight","Purple","Starlight","Blue"],[["6GB + 128GB",63990],["6GB + 256GB",70990],["6GB + 512GB",82990]]],
+["iPhone 14 Pro","iPhone 14 Series",["Space Black","Silver","Gold","Deep Purple"],[["6GB + 128GB",70990],["6GB + 256GB",77990],["6GB + 512GB",89990],["6GB + 1TB",102990]]],
+["iPhone 14 Pro Max","iPhone 14 Series",["Space Black","Silver","Gold","Deep Purple"],[["6GB + 128GB",77990],["6GB + 256GB",84990],["6GB + 512GB",96990],["6GB + 1TB",109990]]],
+["iPhone 15","iPhone 15 Series",["Black","Blue","Green","Pink"],[["6GB + 128GB",56990],["6GB + 256GB",63990],["6GB + 512GB",75990]]],
+["iPhone 15 Plus","iPhone 15 Series",["Black","Blue","Green","Pink"],[["6GB + 128GB",63990],["6GB + 256GB",70990],["6GB + 512GB",82990]]],
+["iPhone 15 Pro","iPhone 15 Series",["Black Titanium","White Titanium","Blue Titanium","Natural Titanium"],[["8GB + 128GB",70990],["8GB + 256GB",77990],["8GB + 512GB",89990],["8GB + 1TB",102990]]],
+["iPhone 15 Pro Max","iPhone 15 Series",["Black Titanium","White Titanium","Blue Titanium","Natural Titanium"],[["8GB + 256GB",84990],["8GB + 512GB",96990],["8GB + 1TB",108990]]],
+["iPhone 16","iPhone 16 Series",["Black","White","Pink","Teal","Ultramarine"],[["8GB + 128GB",54990],["8GB + 256GB",61990],["8GB + 512GB",73990]]],
+["iPhone 16 Plus","iPhone 16 Series",["Black","White","Pink","Teal","Ultramarine"],[["8GB + 128GB",62990],["8GB + 256GB",69990],["8GB + 512GB",81990]]],
+["iPhone 16 Pro","iPhone 16 Series",["Black Titanium","White Titanium","Natural Titanium","Desert Titanium"],[["8GB + 128GB",69990],["8GB + 256GB",76990],["8GB + 512GB",88990],["8GB + 1TB",100990]]],
+["iPhone 16 Pro Max","iPhone 16 Series",["Black Titanium","White Titanium","Natural Titanium","Desert Titanium"],[["8GB + 256GB",84990],["8GB + 512GB",96990],["8GB + 1TB",108990]]],
+["iPhone 17","iPhone 17 Series",["Black","White","Mist Blue","Sage"],[["8GB + 256GB",62890],["8GB + 512GB",77890]]],
+["iPhone 17 Pro","iPhone 17 Series",["Silver","Cosmic Orange","Deep Blue"],[["12GB + 256GB",85890],["12GB + 512GB",100890],["12GB + 1TB",116890]]],
+["iPhone 17 Pro Max","iPhone 17 Series",["Silver","Cosmic Orange","Deep Blue"],[["12GB + 256GB",93890],["12GB + 512GB",108890],["12GB + 1TB",124890],["12GB + 2TB",155890]]]
+];
+
+apple.forEach(p => addProduct("Apple", p[0], p[1], p[2], p[3], "Premium"));
+
+/* XIAOMI */
+
+const xiaomi = [
+["Xiaomi 13T","Flagship & T Series",["Meadow Green","Alpine Blue","Black"],[["12GB + 256GB",26999]],"Premium"],
+["Xiaomi 14","Flagship & T Series",["Black","White","Jade Green"],[["12GB + 256GB",45999],["12GB + 512GB",47999]],"Premium"],
+["Xiaomi 14T","Flagship & T Series",["Titan Gray","Titan Blue","Titan Black","Lemon Green"],[["12GB + 256GB",24999],["12GB + 512GB",26999]],"Premium"],
+["Xiaomi 14T Pro","Flagship & T Series",["Titan Gray","Titan Blue","Titan Black"],[["12GB + 512GB",37999],["12GB + 1TB",39999]],"Premium"],
+["Xiaomi 15","Flagship & T Series",["Black","White","Green","Liquid Silver"],[["12GB + 256GB",45999],["12GB + 512GB",49999]],"Premium"],
+["Redmi Note 13 (4G)","Redmi Note Series",["Midnight Black","Mint Green","Ice Blue"],[["8GB + 256GB",9999]],"Budget"],
+["Redmi Note 13 Pro 5G","Redmi Note Series",["Midnight Black","Aurora Purple","Ocean Teal"],[["8GB + 256GB",16999],["12GB + 512GB",18999]],"Midrange"],
+["Redmi Note 14 (4G)","Redmi Note Series",["Midnight Black","Mist Purple","Ocean Blue","Lime Green"],[["8GB + 128GB",8999],["8GB + 256GB",9999]],"Budget"],
+["Redmi Note 14 5G","Redmi Note Series",["Midnight Black","Lavender Purple","Coral Green"],[["8GB + 256GB",13999],["12GB + 512GB",15999]],"Midrange"],
+];
+
+xiaomi.forEach(p => addProduct("Xiaomi", p[0], p[1], p[2], p[3], p[4]));
+
+/* COLOR SWATCH DATABASE */
+
+const colorMap = {
+  "Black":"#171717",
+  "Silver":"#c6c8ca",
+  "Light Blue":"#a9d4e8",
+  "Light Green":"#a9c6a0",
+  "Green":"#56846c",
+  "Light Violet":"#c6b5dd",
+  "Blue Black":"#263447",
+  "Yellow":"#e5cf64",
+  "Gray":"#858585",
+  "Gold":"#c6a66a",
+  "Phantom Black":"#242424",
+  "White":"#f4f3ed",
+  "Pink Gold":"#d5a6a3",
+  "Cream":"#e6dfc9",
+  "Lavender":"#b9a9d3",
+  "Onyx Black":"#292929",
+  "Marble Gray":"#aaa9a6",
+  "Navy":"#273a59",
+  "Icy Blue":"#b9d3e7",
+  "Silver Shadow":"#aeb5b8",
+  "Sky Blue":"#8fc8e7",
+  "Cobalt Violet":"#6551a0",
+  "Mint":"#b9d8c7",
+  "Graphite":"#4b4d50",
+  "Blue":"#477fae",
+  "Coral Red":"#d66c64",
+  "Blue Shadow":"#526779",
+  "Jet Black":"#171717",
+  "Crafted Black":"#292929",
+  "Pink":"#dca7b8",
+  "Starry Purple":"#8c79a9",
+  "Starlight White":"#f0eee8",
+  "Sparkle Black":"#242424",
+  "Mist White":"#e6e6df",
+  "Aurora Green":"#77a28b",
+  "Sapphire Blue":"#356caa",
+  "Sakura Pink":"#e5b5c1",
+  "Ice White":"#f4f5f2",
+  "Dynamic Black":"#292929",
+  "Fancy White":"#f4f3ed",
+  "Crystal Black":"#292929",
+  "Pearl Blue":"#7c9fbd",
+  "Space Silver":"#b7b8b8",
+  "Silvery Grey":"#aaaead",
+  "Ice Blue":"#b6d7e8",
+  "Wave Green":"#75a28e",
+  "Rock Grey":"#858585",
+  "Astro Silver":"#bfc3c4",
+  "Sunset Pink":"#dca0a9",
+  "Matte Brown":"#8c7566",
+  "Desert Silver Moon":"#c7bda8",
+  "Smoky Purple":"#81728f",
+  "Starry Sky Black":"#20232a",
+  "Star Grey":"#92989b",
+  "Space Black":"#222222",
+  "Shell Pink":"#e0b7b9",
+  "Titanium Grey":"#888c8e",
+  "Silk White":"#eeeae1",
+  "Titanium Charcoal":"#414345",
+  "Champagne Gold":"#c8ae83",
+  "Classic Black":"#202020",
+  "Cosmic Black":"#22242a",
+  "Misty White":"#e8e8e3",
+  "Stellar Titanium":"#a6a6a4",
+  "Blossom Orange":"#d88a55",
+  "Voyage Black":"#25282c",
+  "Haze Blue":"#9db8ce",
+  "Summit Platinum":"#b8b9b5",
+  "Grand Black":"#252525",
+  "Crest Teal":"#438f88",
+  "Mist Gray":"#b7b9b8",
+  "Berry Purple":"#94749f",
+  "Summer Blue":"#78a9cb",
+  "Midnight":"#242832",
+  "Starlight":"#e8e5db",
+  "Product Red":"#b51f32",
+  "Midnight Green":"#344d45",
+  "Space Gray":"#777a7c",
+  "Pacific Blue":"#547c9a",
+  "Sierra Blue":"#9bb9c9",
+  "Alpine Green":"#526b5c",
+  "Deep Purple":"#514268",
+  "Black Titanium":"#353535",
+  "White Titanium":"#e2e2df",
+  "Blue Titanium":"#526b83",
+  "Natural Titanium":"#aaa69e",
+  "Desert Titanium":"#b99c7e",
+  "Teal":"#4e9d99",
+  "Ultramarine":"#4e5fa9",
+  "Mist Blue":"#a9c9dc",
+  "Sage":"#9ba995",
+  "Cosmic Orange":"#d77a38",
+  "Deep Blue":"#304d78",
+  "Meadow Green":"#71977b",
+  "Alpine Blue":"#7199bd",
+  "Jade Green":"#368b70",
+  "Titan Gray":"#858b90",
+  "Titan Blue":"#587c9b",
+  "Titan Black":"#343638",
+  "Lemon Green":"#b7c85d",
+  "Liquid Silver":"#c5c7c5",
+  "Midnight Black":"#242424",
+  "Mint Green":"#9ac5ac",
+  "Aurora Purple":"#9276b3",
+  "Ocean Teal":"#428d88",
+  "Mist Purple":"#b7a5c9",
+  "Ocean Blue":"#477da8",
+  "Lime Green":"#a5bd57",
+  "Lavender Purple":"#a899c8",
+  "Coral Green":"#8aaf91",
+  "Gem Green":"#438c6b",
+  "Mocha Brown":"#82604e",
+  "Wave Aqua":"#91c9c6",
+  "Gleaming Orange":"#d8894e",
+  "Agate Green":"#648b6b",
+  "Noble Brown":"#776052",
+  "Elegant White":"#f0eee8",
+  "Meteor Black":"#292929",
+  "Glitter Aqua":"#8fcac5",
+  "Petal White":"#eeeae3",
+  "Bloom White":"#f3eee8",
+  "Noble Black":"#222222",
+  "Titanium Silver":"#b8b9b8",
+  "Carbon Black":"#292929",
+  "Dreamy Violet":"#a99ac8",
+  "Stellar Silver":"#b9bcbf",
+  "Nebula Purple":"#8673a9",
+  "Sunglow Peach":"#dfa17f",
+  "Titanium Gold":"#b8a17b",
+  "Fantasy Purple":"#9a83b6",
+  "Satin Black":"#292929",
+  "Ancora Red":"#a84b50",
+  "Asteroid Black":"#242424",
+  "Startrail Blue":"#4e719e",
+  "Natural Green":"#648b70",
+  "Cosmos Black":"#222222",
+  "Titanium Gray":"#929391",
+  "Feather White":"#eeeae2",
+  "Purple":"#9a83b6"
+};
+
+function colorHex(color) {
+  return colorMap[color] || "#b9b6ad";
+}
+
+/* PHONE IMAGES AND SPECIFICATIONS
+   Add details here using the exact product name as the key.
+   Example:
+   "iPhone 16": {
+     image: "images/iphone-16.jpg",
+     specs: { Display: "Add verified display details", Processor: "Add verified chip",
+              Camera: "Add verified camera details", Battery: "Add verified battery details" }
+   }
+   Use a real image URL or a path to an image inside your project folder.
+   Unfilled details will display as "Not provided" instead of invented specs.
+*/
+const productDetails = {
+  "Galaxy A05": { image: "images/galaxyA05_black.jpg", imageByColor: {"Black": "images/galaxyA05_black.jpg", "Silver": "images/galaxyA05_silver.jpg"} },
+  "Galaxy A06": { image: "images/galaxyA06_black.jpg", imageByColor: {"Black": "images/galaxyA06_black.jpg", "Light Blue": "images/galaxyA06_lightblue.jpg", "Light Green": "images/galaxyA06_lightgreen.jpg"} },
+  "Galaxy A07 (4G)": { image: "images/galaxyA074g_black.jpg", imageByColor: {"Black": "images/galaxyA074g_black.jpg", "Green": "images/galaxyA074g_green.jpg", "Light Violet": "images/galaxyA074g_lightviolet.jpg"} },
+  "Galaxy A07 (5G)": { image: "images/galaxyA075g_black.jpg", imageByColor: {"Black": "images/galaxyA075g_black.jpg", "Green": "images/galaxyA075g_green.jpg", "Light Violet": "images/galaxyA075g_lightviolet.jpg"} },
+  "Galaxy A15": { image: "images/galaxyA15_blueblack.jpg", imageByColor: {"Blue Black": "images/galaxyA15_blueblack.jpg", "Light Blue": "images/galaxyA15_lightblue.jpg", "Yellow": "images/galaxyA15_yellow.jpg"} },
+  "Galaxy A16": { image: "images/galaxyA16_blueblack.jpg", imageByColor: {"Blue Black": "images/galaxyA16_blueblack.jpg", "Gold": "images/galaxyA16_gold.jpg", "Gray": "images/galaxyA16_gray.jpg", "Light Green": "images/galaxyA16_lightgreen.jpg"} },
+  "Galaxy S22": { image: "images/galaxyS22_green.jpg", imageByColor: {"Green": "images/galaxyS22_green.jpg", "Phantom Black": "images/galaxyS22_phantomblack.jpg", "Pink Gold": "images/galaxyS22_pinkgold.jpg", "White": "images/galaxyS22_white.jpg"} },
+  "Galaxy S23": { image: "images/galaxyS23_cream.jpg", imageByColor: {"Cream": "images/galaxyS23_cream.jpg", "Green": "images/galaxyS23_green.jpg", "Lavender": "images/galaxyS23_lavender.jpg", "Phantom Black": "images/galaxyS23_phantomblack.jpg"} },
+  "Galaxy S24": { image: "images/galaxyS24_marblegray.jpg", imageByColor: {"Marble Gray": "images/galaxyS24_marblegray.jpg", "Onyx Black": "images/galaxyS24_onyxblack.jpg"} },
+  "Galaxy S25": { image: "images/galaxyS25_icyblue.jpg", imageByColor: {"Icy Blue": "images/galaxyS25_icyblue.jpg", "Navy": "images/galaxyS25_navy.jpg", "Silver Shadow": "images/galaxyS25_silvershadow.jpg"} },
+  "Galaxy S26": { image: "images/galaxyS26_black.jpg", imageByColor: {"Black": "images/galaxyS26_black.jpg", "Cobalt Violet": "images/galaxyS26_cobaltviolet.jpg", "Sky Blue": "images/galaxyS26_skyblue.jpg", "White": "images/galaxyS26_white.jpg"} },
+  "Galaxy Z Flip5": { image: "images/galaxyZFILP5_cream.jpg", imageByColor: {"Cream": "images/galaxyZFILP5_cream.jpg", "Graphite": "images/galaxyZFILP5_graphite.jpg", "Lavender": "images/galaxyZFILP5_lavender.jpg", "Mint": "images/galaxyZFILP5_mint.jpg"} },
+  "Galaxy Z Flip6": { image: "images/galaxyZFILP6_blue.jpg", imageByColor: {"Blue": "images/galaxyZFILP6_blue.jpg", "Mint": "images/galaxyZFILP6_mint.jpg", "Silver Shadow": "images/galaxyZFILP6_silvershadow.jpg", "Yellow": "images/galaxyZFILP6_yellow.jpg"} },
+  "Galaxy Z Flip7": { image: "images/galaxyZFILP7_blueshadow.jpg", imageByColor: {"Blue Shadow": "images/galaxyZFILP7_blueshadow.jpg", "Coral Red": "images/galaxyZFILP7_coralred.jpg", "Jet Black": "images/galaxyZFILP7_jetblack.jpg", "Mint": "images/galaxyZFILP7_mint.jpg"} },
+  "Galaxy Z Fold5": { image: "images/galaxyZFOLD5_cream.jpg", imageByColor: {"Cream": "images/galaxyZFOLD5_cream.jpg", "Icy Blue": "images/galaxyZFOLD5_icyblue.jpg"} },
+  "Galaxy Z Fold6": { image: "images/galaxyZFOLD6_craftedblack.jpg", imageByColor: {"Crafted Black": "images/galaxyZFOLD6_craftedblack.jpg", "Navy": "images/galaxyZFOLD6_navy.jpg", "Pink": "images/galaxyZFOLD6_pink.jpg", "Silver Shadow": "images/galaxyZFOLD6_silvershadow.jpg", "White": "images/galaxyZFOLD6_white.jpg"} },
+  "iPhone 11 Pro Max": { image: "images/iphone11PROMAX_gold.jpg", imageByColor: {"Gold": "images/iphone11PROMAX_gold.jpg", "Midnight Black": "images/iphone11PROMAX_midnight.jpg", "Silver": "images/iphone11PROMAX_silver.jpg", "Space Black": "images/iphone11PROMAX_space.jpg"} },
+  "iPhone 11 Pro": { image: "images/iphone11PRO_gold.jpg", imageByColor: {"Gold": "images/iphone11PRO_gold.jpg", "Midnight Black": "images/iphone11PRO_midnight.jpg", "Silver": "images/iphone11PRO_silver.jpg", "Space Black": "images/iphone11PRO_space.jpg"} },
+  "iPhone 11": { image: "images/iphone11_black.jpg", imageByColor: {"Black": "images/iphone11_black.jpg", "Product Red": "images/iphone11_productred.jpg", "Purple": "images/iphone11_purple.jpg", "White": "images/iphone11_white.jpg"} },
+  "iPhone 12 mini": { image: "images/iphone12MINI_black.jpg", imageByColor: {"Black": "images/iphone12MINI_black.jpg", "Blue": "images/iphone12MINI_blue.jpg", "Product Red": "images/iphone12MINI_productred.jpg", "White": "images/iphone12MINI_white.jpg"} },
+  "iPhone 12 Pro": { image: "images/iphone12PRO_gold.jpg", imageByColor: {"Pacific Blue": "images/iphone12PRO_pacificblue.jpg", "Graphite": "images/iphone12PRO_graphite.jpg", "Gold": "images/iphone12PRO_gold.jpg", "Silver": "images/iphone12PRO_silver.jpg"} },
+  "iPhone 12": { image: "images/iphone12_black.jpg", imageByColor: {"Black": "images/iphone12_black.jpg", "Blue": "images/iphone12_blue.jpg", "Purple": "images/iphone12_purple.jpg", "White": "images/iphone12_white.jpg"} },
+  "iPhone 13 Pro": { image: "images/iphone13PRO_alpine.jpg", imageByColor: {"Alpine Blue": "images/iphone13PRO_alpine.jpg", "Graphite": "images/iphone13PRO_graphite.jpg", "Sierra Blue": "images/iphone13PRO_sierra.jpg", "Silver": "images/iphone13PRO_silver.jpg"} },
+  "iPhone 13": { image: "images/iphone13_blue.jpg", imageByColor: {"Midnight": "images/iphone13_midnight.jpg", "Starlight": "images/iphone13_starlight.jpg", "Blue": "images/iphone13_blue.jpg", "Pink": "images/iphone13_pink.jpg"} },
+  "iPhone 14 Pro": { image: "images/iphone14PRO_deep.jpg", imageByColor: {"Space Black": "images/iphone14PRO_space.jpg", "Silver": "images/iphone14PRO_silver.jpg", "Gold": "images/iphone14PRO_gold.jpg", "Deep Purple": "images/iphone14PRO_deep.jpg"} },
+  "iPhone 14": { image: "images/iphone14_blue.jpg", imageByColor: {"Midnight": "images/iphone14_midnight.jpg", "Purple": "images/iphone14_purple.jpg", "Starlight": "images/iphone14_starlight.jpg", "Blue": "images/iphone14_blue.jpg"} },
+  "iPhone 15 Pro": { image: "images/iphone15PRO_black.jpg", imageByColor: {"Black Titanium": "images/iphone15PRO_black.jpg", "White Titanium": "images/iphone15PRO_white.jpg", "Blue Titanium": "images/iphone15PRO_blue.jpg", "Natural Titanium": "images/iphone15PRO_natural.jpg"} },
+  "iPhone 15": { image: "images/iphone15_black.jpg", imageByColor: {"Black": "images/iphone15_black.jpg", "Blue": "images/iphone15_blue.jpg", "Green": "images/iphone15_green.jpg", "Pink": "images/iphone15_pink.jpg"} },
+  "iPhone 16 Pro": { image: "images/iphone16PRO_black.jpg", imageByColor: {"Black Titanium": "images/iphone16PRO_black.jpg", "White Titanium": "images/iphone16PRO_white.jpg", "Natural Titanium": "images/iphone16PRO_natural.jpg", "Desert Titanium": "images/iphone16PRO_desert.jpg"} },
+  "iPhone 16": { image: "images/iphone16_black.jpg", imageByColor: {"Black": "images/iphone16_black.jpg", "White": "images/iphone16_white.jpg", "Pink": "images/iphone16_pink.jpg", "Teal": "images/iphone16_teal.jpg", "Ultramarine": "images/iphone16_ultramarine.jpg"} },
+  "iPhone 17 Pro": { image: "images/iphone17PRO_cosmic.jpg", imageByColor: {"Silver": "images/iphone17PRO_silver.jpg", "Cosmic Orange": "images/iphone17PRO_cosmic.jpg", "Deep Blue": "images/iphone17PRO_deep.jpg"} },
+  "iPhone 17": { image: "images/iphone17_black.jpg", imageByColor: {"Black": "images/iphone17_black.jpg", "Mist Blue": "images/iphone17_mistblue.jpg", "Sage": "images/iphone17_sage.jpg", "White": "images/iphone17_white.jpg", "White.Jpg": "images/iphone17_white.jpg.webp"} },
+  "OPPO A15": { image: "images/oppoA15_dynamicblack.jpg", imageByColor: {"Dynamic Black": "images/oppoA15_dynamicblack.jpg", "Fancy White": "images/oppoA15_fancywhite.jpg"} },
+  "OPPO A16": { image: "images/oppoA16_crystalblack.jpg", imageByColor: {"Crystal Black": "images/oppoA16_crystalblack.jpg", "Pearl Blue": "images/oppoA16_pearlblue.jpg", "Space Silver": "images/oppoA16_spacesilver.jpg"} },
+  "OPPO A3": { image: "images/oppoA3_sparkleblack.jpg", imageByColor: {"Sparkle Black": "images/oppoA3_sparkleblack.jpg", "Starlight White": "images/oppoA3_starlightwhite.jpg", "Starry Purple": "images/oppoA3_starrypurple.jpg"} },
+  "OPPO A5": { image: "images/oppoA5_auroragreen.jpg", imageByColor: {"Aurora Green": "images/oppoA5_auroragreen.jpg", "Mist White": "images/oppoA5_mistwhite.jpg"} },
+  "OPPO A6 / 5G": { image: "images/oppoA6_icewhite.jpg", imageByColor: {"Ice White": "images/oppoA6_icewhite.jpg", "Sakura Pink": "images/oppoA6_sakurapink.jpg", "Sapphireblue": "images/oppoA6_sapphireblue.jpg"} },
+  "OPPO Find N3": { image: "images/oppoFINDN3_champagne.jpg", imageByColor: {"Champagne Gold": "images/oppoFINDN3_champagne.jpg", "Classic Black": "images/oppoFINDN3_classic.jpg"} },
+  "OPPO Find N5": { image: "images/oppoFINDN5_cosmic.jpg", imageByColor: {"Cosmic Black": "images/oppoFINDN5_cosmic.jpg", "Misty White": "images/oppoFINDN5_misty.jpg"} },
+  "OPPO Find N6": { image: "images/oppoFINDN6_stellar.jpg", imageByColor: {"Stellar Silver": "images/oppoFINDN6_stellar.jpg"} },
+  "OPPO Find X7": { image: "images/oppoFINDX7_desert.jpg", imageByColor: {"Desert Silver Moon": "images/oppoFINDX7_desert.jpg", "Smoky Purple": "images/oppoFINDX7_smoky.jpg", "Starry Sky Black": "images/oppoFINDX7_starry.jpg"} },
+  "OPPO Find X8": { image: "images/oppoFINDX8_shell.jpg", imageByColor: {"Shell Pink": "images/oppoFINDX8_shell.jpg", "Space Black": "images/oppoFINDX8_space.jpg", "Star Grey": "images/oppoFINDX8_star.jpg"} },
+  "OPPO Find X9 Pro": { image: "images/oppoFINDX9PRO_silk.jpg", imageByColor: {"Silk White": "images/oppoFINDX9PRO_silk.jpg", "Titanium Charcoal": "images/oppoFINDX9PRO_titanium.jpg"} },
+  "OPPO Find X9": { image: "images/oppoFINDX9_space.jpg", imageByColor: {"Space Black": "images/oppoFINDX9_space.jpg", "Titanium Charcoal": "images/oppoFINDX9_titanium.jpg"} },
+  "OPPO Reno10": { image: "images/oppoRENO10_iceblue.jpg", imageByColor: {"Ice Blue": "images/oppoRENO10_iceblue.jpg", "Silvery Grey": "images/oppoRENO10_silverygrey.jpg"} },
+  "OPPO Reno11": { image: "images/oppoRENO11_rockgrey.jpg", imageByColor: {"Rock Grey": "images/oppoRENO11_rockgrey.jpg", "Wave Green": "images/oppoRENO11_wavegreen.jpg"} },
+  "OPPO Reno12": { image: "images/oppoRENO12_astrosilver.jpg", imageByColor: {"Astro Silver": "images/oppoRENO12_astrosilver.jpg", "Matte Brown": "images/oppoRENO12_mattebrown.jpg", "Sunset Pink": "images/oppoRENO12_sunsetpink.jpg"} },
+  "Redmi Note 13 Pro 5G": { image: "images/redminote13PRO_aurora.jpg", imageByColor: {"Aurora Purple": "images/redminote13PRO_aurora.jpg", "Midnight Black": "images/redminote13PRO_midnight.jpg", "Ocean Teal": "images/redminote13PRO_ocean.jpg"} },
+  "Redmi Note 13 (4G)": { image: "images/redminote13_ice.jpg", imageByColor: {"Ice Blue": "images/redminote13_ice.jpg", "Midnight Black": "images/redminote13_midnight.jpg", "Mint Green": "images/redminote13_mintt.jpg"} },
+  "Redmi Note 14 5G": { image: "images/redminote145g_coral.jpg", imageByColor: {"Coral Green": "images/redminote145g_coral.jpg", "Lavender": "images/redminote145g_lavender.jpg", "Midnight Black": "images/redminote145g_midnight.jpg"} },
+  "Redmi Note 14 (4G)": { image: "images/redminote14_lime.jpg", imageByColor: {"Lime Green": "images/redminote14_lime.jpg", "Midnight Black": "images/redminote14_midnight.jpg", "Mist Purple": "images/redminote14_mist.jpg", "Ocean Teal": "images/redminote14_ocean.jpg"} },
+  "Xiaomi 13T": { image: "images/xiaomi13T_alpine.jpg", imageByColor: {"Alpine Blue": "images/xiaomi13T_alpine.jpg", "Black": "images/xiaomi13T_black.jpg", "Meadow Green": "images/xiaomi13T_meadow.jpg"} },
+  "Xiaomi 14T Pro": { image: "images/xiaomi14TPRO_titanblack.jpg", imageByColor: {"Titan Black": "images/xiaomi14TPRO_titanblack.jpg", "Titan Blue": "images/xiaomi14TPRO_titanblue.jpg", "Titan Gray": "images/xiaomi14TPRO_titangray.jpg"} },
+  "Xiaomi 14T": { image: "images/xiaomi14T_titan.jpg", imageByColor: {"Titan Gray": "images/xiaomi14T_titan.jpg", "Titan Black": "images/xiaomi14T_titanback.jpg", "Titan Blue": "images/xiaomi14T_titanblue.jpg"} },
+  "Xiaomi 14": { image: "images/xiaomi14_black.jpg", imageByColor: {"Black": "images/xiaomi14_black.jpg", "Jade Green": "images/xiaomi14_jade.jpg", "White": "images/xiaomi14_white.jpg"} },
+  "Xiaomi 15": { image: "images/xiaomi15_black.jpg", imageByColor: {"Black": "images/xiaomi15_black.jpg", "Green": "images/xiaomi15_green.jpg", "Liquid Silver": "images/xiaomi15_liquid.jpg", "White": "images/xiaomi15_white.jpg"} },
+
+  "iPhone 12 Pro Max": { image: "images/iphone12PRO_gold.jpg", imageByColor: {"Pacific Blue": "images/iphone12PRO_pacificblue.jpg", "Graphite": "images/iphone12PRO_graphite.jpg", "Gold": "images/iphone12PRO_gold.jpg", "Silver": "images/iphone12PRO_silver.jpg"} },
+  "iPhone 13 mini": { image: "images/iphone13_blue.jpg", imageByColor: {"Midnight": "images/iphone13_midnight.jpg", "Starlight": "images/iphone13_starlight.jpg", "Blue": "images/iphone13_blue.jpg", "Pink": "images/iphone13_pink.jpg"} },
+  "iPhone 14 Plus": { image: "images/iphone14_blue.jpg", imageByColor: {"Midnight": "images/iphone14_midnight.jpg", "Purple": "images/iphone14_purple.jpg", "Starlight": "images/iphone14_starlight.jpg", "Blue": "images/iphone14_blue.jpg"} },
+  "iPhone 14 Pro Max": { image: "images/iphone14PRO_deep.jpg", imageByColor: {"Space Black": "images/iphone14PRO_space.jpg", "Silver": "images/iphone14PRO_silver.jpg", "Gold": "images/iphone14PRO_gold.jpg", "Deep Purple": "images/iphone14PRO_deep.jpg"} },
+  "iPhone 15 Plus": { image: "images/iphone15_black.jpg", imageByColor: {"Black": "images/iphone15_black.jpg", "Blue": "images/iphone15_blue.jpg", "Green": "images/iphone15_green.jpg", "Pink": "images/iphone15_pink.jpg"} },
+  "iPhone 15 Pro Max": { image: "images/iphone15PRO_black.jpg", imageByColor: {"Black Titanium": "images/iphone15PRO_black.jpg", "White Titanium": "images/iphone15PRO_white.jpg", "Blue Titanium": "images/iphone15PRO_blue.jpg", "Natural Titanium": "images/iphone15PRO_natural.jpg"} },
+  "iPhone 16 Plus": { image: "images/iphone16_black.jpg", imageByColor: {"Black": "images/iphone16_black.jpg", "White": "images/iphone16_white.jpg", "Pink": "images/iphone16_pink.jpg", "Teal": "images/iphone16_teal.jpg", "Ultramarine": "images/iphone16_ultramarine.jpg"} },
+  "iPhone 16 Pro Max": { image: "images/iphone16PRO_black.jpg", imageByColor: {"Black Titanium": "images/iphone16PRO_black.jpg", "White Titanium": "images/iphone16PRO_white.jpg", "Natural Titanium": "images/iphone16PRO_natural.jpg", "Desert Titanium": "images/iphone16PRO_desert.jpg"} },
+  "iPhone 17 Pro Max": { image: "images/iphone17PRO_cosmic.jpg", imageByColor: {"Silver": "images/iphone17PRO_silver.jpg", "Cosmic Orange": "images/iphone17PRO_cosmic.jpg", "Deep Blue": "images/iphone17PRO_deep.jpg"} },
+"iPhone 13 Pro Max": { image: "images/iphone13PRO_alpine.jpg", imageByColor: {"Alpine Green": "images/iphone13PRO_alpine.jpg", "Alpine Blue": "images/iphone13PRO_alpine.jpg", "Graphite": "images/iphone13PRO_graphite.jpg", "Sierra Blue": "images/iphone13PRO_sierra.jpg", "Silver": "images/iphone13PRO_silver.jpg"} },
+};
+
+const technicalSpecs = {
+  "iPhone 11": {
+    "Display": "6.1-inch Liquid Retina IPS LCD, 60Hz",
+    "Processor": "Apple A13 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "3110mAh; 18W wired, Qi wireless",
+    "Operating System": "iOS (launched with iOS 13)",
+    "Connectivity": "4G LTE / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; Lightning"
+  },
+  "iPhone 11 Pro": {
+    "Display": "5.8-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A13 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide + 12MP telephoto",
+    "Front Camera": "12MP",
+    "Battery": "3046mAh; 18W wired, Qi wireless",
+    "Operating System": "iOS (launched with iOS 13)",
+    "Connectivity": "4G LTE / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; Lightning"
+  },
+  "iPhone 11 Pro Max": {
+    "Display": "6.5-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A13 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide + 12MP telephoto",
+    "Front Camera": "12MP",
+    "Battery": "3969mAh; 18W wired, Qi wireless",
+    "Operating System": "iOS (launched with iOS 13)",
+    "Connectivity": "4G LTE / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; Lightning"
+  },
+  "iPhone 12": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A14 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "2815mAh; MagSafe 15W, Qi 7.5W",
+    "Operating System": "iOS (launched with iOS 14)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; MagSafe; Lightning"
+  },
+  "iPhone 12 mini": {
+    "Display": "5.4-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A14 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "2227mAh; MagSafe 12W, Qi 7.5W",
+    "Operating System": "iOS (launched with iOS 14)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; MagSafe; Lightning"
+  },
+  "iPhone 12 Pro": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A14 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide + 12MP telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "2815mAh; MagSafe 15W, Qi 7.5W",
+    "Operating System": "iOS (launched with iOS 14)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; LiDAR; MagSafe; Lightning"
+  },
+  "iPhone 12 Pro Max": {
+    "Display": "6.7-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A14 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide + 12MP 2.5x telephoto; sensor-shift OIS; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "3687mAh; MagSafe 15W, Qi 7.5W",
+    "Operating System": "iOS (launched with iOS 14)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; LiDAR; MagSafe; Lightning"
+  },
+  "iPhone 13": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A15 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "3240mAh; MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 15)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; MagSafe; Lightning"
+  },
+  "iPhone 13 mini": {
+    "Display": "5.4-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A15 Bionic",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "2438mAh; MagSafe 12W",
+    "Operating System": "iOS (launched with iOS 15)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; MagSafe; Lightning"
+  },
+  "iPhone 13 Pro": {
+    "Display": "6.1-inch Super Retina XDR OLED, ProMotion 120Hz",
+    "Processor": "Apple A15 Bionic (5-core GPU)",
+    "Rear Camera": "12MP wide + 12MP ultrawide + 12MP 3x telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "3095mAh; MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 15)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; ProMotion; LiDAR; Lightning"
+  },
+  "iPhone 13 Pro Max": {
+    "Display": "6.7-inch Super Retina XDR OLED, ProMotion 120Hz",
+    "Processor": "Apple A15 Bionic (5-core GPU)",
+    "Rear Camera": "12MP wide + 12MP ultrawide + 12MP 3x telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "4352mAh; MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 15)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.0",
+    "Other Features": "Face ID; IP68; ProMotion; LiDAR; Lightning"
+  },
+  "iPhone 14": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A15 Bionic (5-core GPU)",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "3279mAh; MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 16)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "Face ID; IP68; Crash Detection; Lightning"
+  },
+  "iPhone 14 Plus": {
+    "Display": "6.7-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A15 Bionic (5-core GPU)",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "4325mAh; MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 16)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "Face ID; IP68; Crash Detection; Lightning"
+  },
+  "iPhone 14 Pro": {
+    "Display": "6.1-inch Super Retina XDR OLED, ProMotion 120Hz, Always-On",
+    "Processor": "Apple A16 Bionic",
+    "Rear Camera": "48MP main + 12MP ultrawide + 12MP 3x telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "3200mAh; MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 16)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "Dynamic Island; Face ID; IP68; LiDAR; Lightning"
+  },
+  "iPhone 14 Pro Max": {
+    "Display": "6.7-inch Super Retina XDR OLED, ProMotion 120Hz, Always-On",
+    "Processor": "Apple A16 Bionic",
+    "Rear Camera": "48MP main + 12MP ultrawide + 12MP 3x telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "4323mAh; MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 16)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "Dynamic Island; Face ID; IP68; LiDAR; Lightning"
+  },
+  "iPhone 15": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A16 Bionic",
+    "Rear Camera": "48MP main + 12MP ultrawide; 2x sensor crop",
+    "Front Camera": "12MP",
+    "Battery": "3349mAh; USB-C wired, MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 17)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "Dynamic Island; Face ID; IP68; USB-C"
+  },
+  "iPhone 15 Plus": {
+    "Display": "6.7-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A16 Bionic",
+    "Rear Camera": "48MP main + 12MP ultrawide; 2x sensor crop",
+    "Front Camera": "12MP",
+    "Battery": "4383mAh; USB-C wired, MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 17)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "Dynamic Island; Face ID; IP68; USB-C"
+  },
+  "iPhone 15 Pro": {
+    "Display": "6.1-inch Super Retina XDR OLED, ProMotion 120Hz, Always-On",
+    "Processor": "Apple A17 Pro",
+    "Rear Camera": "48MP main + 12MP ultrawide + 12MP 3x telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "3274mAh; USB-C, MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 17)",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "Titanium frame; Action button; Face ID; IP68; USB 3"
+  },
+  "iPhone 15 Pro Max": {
+    "Display": "6.7-inch Super Retina XDR OLED, ProMotion 120Hz, Always-On",
+    "Processor": "Apple A17 Pro",
+    "Rear Camera": "48MP main + 12MP ultrawide + 12MP 5x tetraprism telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "4441mAh; USB-C, MagSafe 15W",
+    "Operating System": "iOS (launched with iOS 17)",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "Titanium frame; Action button; Face ID; IP68; USB 3"
+  },
+  "iPhone 16": {
+    "Display": "6.1-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A18",
+    "Rear Camera": "48MP Fusion main + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "3561mAh; USB-C, MagSafe",
+    "Operating System": "iOS (launched with iOS 18)",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.3",
+    "Other Features": "Apple Intelligence; Camera Control; Action button; IP68"
+  },
+  "iPhone 16 Plus": {
+    "Display": "6.7-inch Super Retina XDR OLED, 60Hz",
+    "Processor": "Apple A18",
+    "Rear Camera": "48MP Fusion main + 12MP ultrawide",
+    "Front Camera": "12MP",
+    "Battery": "4674mAh; USB-C, MagSafe",
+    "Operating System": "iOS (launched with iOS 18)",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.3",
+    "Other Features": "Apple Intelligence; Camera Control; Action button; IP68"
+  },
+  "iPhone 16 Pro": {
+    "Display": "6.3-inch Super Retina XDR OLED, ProMotion 120Hz, Always-On",
+    "Processor": "Apple A18 Pro",
+    "Rear Camera": "48MP Fusion + 48MP ultrawide + 12MP 5x telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "3582mAh; USB-C, MagSafe",
+    "Operating System": "iOS (launched with iOS 18)",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.3",
+    "Other Features": "Apple Intelligence; Camera Control; titanium; IP68; USB 3"
+  },
+  "iPhone 16 Pro Max": {
+    "Display": "6.9-inch Super Retina XDR OLED, ProMotion 120Hz, Always-On",
+    "Processor": "Apple A18 Pro",
+    "Rear Camera": "48MP Fusion + 48MP ultrawide + 12MP 5x telephoto; LiDAR",
+    "Front Camera": "12MP",
+    "Battery": "4685mAh; USB-C, MagSafe",
+    "Operating System": "iOS (launched with iOS 18)",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.3",
+    "Other Features": "Apple Intelligence; Camera Control; titanium; IP68; USB 3"
+  },
+  "iPhone 17": {
+    "Display": "6.3-inch Super Retina XDR OLED, ProMotion up to 120Hz",
+    "Processor": "Apple A19",
+    "Rear Camera": "48MP Dual Fusion camera system",
+    "Front Camera": "18MP Center Stage",
+    "Battery": "Manufacturer does not publish mAh capacity; USB-C / MagSafe fast charging",
+    "Operating System": "iOS 26",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 6",
+    "Other Features": "Dynamic Island; Apple Intelligence; IP68; Ceramic Shield 2"
+  },
+  "iPhone 17 Pro": {
+    "Display": "6.3-inch Super Retina XDR OLED, ProMotion up to 120Hz, Always-On",
+    "Processor": "Apple A19 Pro",
+    "Rear Camera": "48MP Pro Fusion triple-camera system; 4x optical-quality telephoto",
+    "Front Camera": "18MP Center Stage",
+    "Battery": "Manufacturer does not publish mAh capacity; USB-C / MagSafe fast charging",
+    "Operating System": "iOS 26",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 6",
+    "Other Features": "Apple Intelligence; Camera Control; IP68; Ceramic Shield 2"
+  },
+  "iPhone 17 Pro Max": {
+    "Display": "6.9-inch Super Retina XDR OLED, ProMotion up to 120Hz, Always-On",
+    "Processor": "Apple A19 Pro",
+    "Rear Camera": "48MP Pro Fusion triple-camera system; 4x optical-quality telephoto",
+    "Front Camera": "18MP Center Stage",
+    "Battery": "Manufacturer does not publish mAh capacity; USB-C / MagSafe fast charging",
+    "Operating System": "iOS 26",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 6",
+    "Other Features": "Apple Intelligence; Camera Control; IP68; Ceramic Shield 2"
+  },
+  "Galaxy A05": {
+    "Display": "6.7-inch PLS LCD, 60Hz, HD+",
+    "Processor": "MediaTek Helio G85",
+    "Rear Camera": "50MP main + 2MP depth",
+    "Front Camera": "8MP",
+    "Battery": "5000mAh; 25W wired",
+    "Operating System": "Android 13 / One UI Core",
+    "Connectivity": "4G LTE / Wi-Fi 5 / Bluetooth 5.3",
+    "Other Features": "Side-mounted fingerprint varies by market; USB-C; 3.5mm jack"
+  },
+  "Galaxy A06": {
+    "Display": "6.7-inch PLS LCD, 60Hz, HD+",
+    "Processor": "MediaTek Helio G85 (4G) / Dimensity 6300 (5G model)",
+    "Rear Camera": "50MP main + 2MP depth",
+    "Front Camera": "8MP",
+    "Battery": "5000mAh; 25W wired",
+    "Operating System": "Android 14 / One UI",
+    "Connectivity": "4G or 5G by listed variant / Wi-Fi ac / Bluetooth",
+    "Other Features": "Side fingerprint; USB-C; 3.5mm jack"
+  },
+  "Galaxy A07 (4G)": {
+    "Display": "6.7-inch PLS LCD, HD+",
+    "Processor": "MediaTek Helio G99",
+    "Rear Camera": "50MP main + 2MP depth",
+    "Front Camera": "8MP",
+    "Battery": "5000mAh; 25W wired",
+    "Operating System": "Android / One UI",
+    "Connectivity": "4G LTE / Wi-Fi / Bluetooth",
+    "Other Features": "Side fingerprint; USB-C"
+  },
+  "Galaxy A07 (5G)": {
+    "Display": "6.7-inch PLS LCD, HD+",
+    "Processor": "MediaTek Dimensity 6300",
+    "Rear Camera": "50MP main + 2MP depth",
+    "Front Camera": "8MP",
+    "Battery": "6000mAh; 25W wired",
+    "Operating System": "Android / One UI",
+    "Connectivity": "5G / Wi-Fi / Bluetooth",
+    "Other Features": "Side fingerprint; USB-C"
+  },
+  "Galaxy A15": {
+    "Display": "6.5-inch Super AMOLED, 90Hz, FHD+",
+    "Processor": "MediaTek Helio G99 (4G) / Dimensity 6100+ (5G)",
+    "Rear Camera": "50MP main + 5MP ultrawide + 2MP macro",
+    "Front Camera": "13MP",
+    "Battery": "5000mAh; 25W wired",
+    "Operating System": "Android 14 / One UI",
+    "Connectivity": "4G or 5G by variant / Wi-Fi ac / Bluetooth 5.3",
+    "Other Features": "Side fingerprint; USB-C; 3.5mm jack"
+  },
+  "Galaxy A16": {
+    "Display": "6.7-inch Super AMOLED, 90Hz, FHD+",
+    "Processor": "MediaTek Helio G99 (4G) / Exynos 1330 (5G)",
+    "Rear Camera": "50MP main + 5MP ultrawide + 2MP macro",
+    "Front Camera": "13MP",
+    "Battery": "5000mAh; 25W wired",
+    "Operating System": "Android 14 / One UI 6.1",
+    "Connectivity": "4G or 5G by variant / Wi-Fi ac / Bluetooth",
+    "Other Features": "IP54; side fingerprint; USB-C"
+  },
+  "Galaxy S22": {
+    "Display": "6.1-inch Dynamic AMOLED 2X, 120Hz, FHD+",
+    "Processor": "Snapdragon 8 Gen 1 or Exynos 2200 (region-dependent)",
+    "Rear Camera": "50MP main + 12MP ultrawide + 10MP 3x telephoto",
+    "Front Camera": "10MP",
+    "Battery": "3700mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 12 / One UI",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.2",
+    "Other Features": "IP68; ultrasonic fingerprint; wireless PowerShare"
+  },
+  "Galaxy S23": {
+    "Display": "6.1-inch Dynamic AMOLED 2X, 120Hz, FHD+",
+    "Processor": "Snapdragon 8 Gen 2 for Galaxy",
+    "Rear Camera": "50MP main + 12MP ultrawide + 10MP 3x telephoto",
+    "Front Camera": "12MP",
+    "Battery": "3900mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 13 / One UI 5.1",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "IP68; ultrasonic fingerprint; wireless PowerShare"
+  },
+  "Galaxy S24": {
+    "Display": "6.2-inch Dynamic AMOLED 2X, 120Hz, FHD+",
+    "Processor": "Exynos 2400 or Snapdragon 8 Gen 3 (region-dependent)",
+    "Rear Camera": "50MP main + 12MP ultrawide + 10MP 3x telephoto",
+    "Front Camera": "12MP",
+    "Battery": "4000mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 14 / One UI 6.1",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "Galaxy AI; IP68; ultrasonic fingerprint; wireless charging"
+  },
+  "Galaxy S25": {
+    "Display": "6.2-inch Dynamic AMOLED 2X, 120Hz, FHD+",
+    "Processor": "Snapdragon 8 Elite for Galaxy",
+    "Rear Camera": "50MP main + 12MP ultrawide + 10MP 3x telephoto",
+    "Front Camera": "12MP",
+    "Battery": "4000mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 15 / One UI 7",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.4",
+    "Other Features": "Galaxy AI; IP68; ultrasonic fingerprint; wireless charging"
+  },
+  "Galaxy S26": {
+    "Display": "6.3-inch Dynamic AMOLED 2X, 120Hz",
+    "Processor": "Regional chipset varies; check exact SKU",
+    "Rear Camera": "50MP main + ultrawide + telephoto (regional configuration to confirm)",
+    "Front Camera": "Front camera varies by SKU",
+    "Battery": "Battery / charging varies by regional SKU; confirm before listing",
+    "Operating System": "Android / One UI (launch version varies by market)",
+    "Connectivity": "5G / Wi-Fi / Bluetooth",
+    "Other Features": "Galaxy AI; IP68 (confirm regional model)"
+  },
+  "Galaxy Z Flip5": {
+    "Display": "6.7-inch Foldable Dynamic AMOLED 2X, 120Hz; 3.4-inch cover display",
+    "Processor": "Snapdragon 8 Gen 2 for Galaxy",
+    "Rear Camera": "12MP wide + 12MP ultrawide",
+    "Front Camera": "10MP",
+    "Battery": "3700mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 13 / One UI 5.1.1",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "Flex Mode; IPX8; side fingerprint; wireless PowerShare"
+  },
+  "Galaxy Z Flip6": {
+    "Display": "6.7-inch Foldable Dynamic AMOLED 2X, 120Hz; 3.4-inch cover display",
+    "Processor": "Snapdragon 8 Gen 3 for Galaxy",
+    "Rear Camera": "50MP wide + 12MP ultrawide",
+    "Front Camera": "10MP",
+    "Battery": "4000mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 14 / One UI 6.1.1",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "Galaxy AI; FlexWindow; IP48; side fingerprint"
+  },
+  "Galaxy Z Flip7": {
+    "Display": "6.9-inch Foldable Dynamic AMOLED 2X, 120Hz; 4.1-inch cover display",
+    "Processor": "Exynos 2500",
+    "Rear Camera": "50MP wide + 12MP ultrawide",
+    "Front Camera": "10MP",
+    "Battery": "4300mAh; 25W wired, wireless charging",
+    "Operating System": "Android 16 / One UI",
+    "Connectivity": "5G / Wi-Fi / Bluetooth",
+    "Other Features": "Galaxy AI; FlexWindow; IP48; side fingerprint"
+  },
+  "Galaxy Z Fold5": {
+    "Display": "7.6-inch foldable Dynamic AMOLED 2X, 120Hz; 6.2-inch cover display",
+    "Processor": "Snapdragon 8 Gen 2 for Galaxy",
+    "Rear Camera": "50MP wide + 12MP ultrawide + 10MP 3x telephoto",
+    "Front Camera": "4MP under-display + 10MP cover selfie",
+    "Battery": "4400mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 13 / One UI 5.1.1",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "S Pen support; IPX8; side fingerprint; Flex Mode"
+  },
+  "Galaxy Z Fold6": {
+    "Display": "7.6-inch foldable Dynamic AMOLED 2X, 120Hz; 6.3-inch cover display",
+    "Processor": "Snapdragon 8 Gen 3 for Galaxy",
+    "Rear Camera": "50MP wide + 12MP ultrawide + 10MP 3x telephoto",
+    "Front Camera": "4MP under-display + 10MP cover selfie",
+    "Battery": "4400mAh; 25W wired, 15W wireless",
+    "Operating System": "Android 14 / One UI 6.1.1",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.3",
+    "Other Features": "Galaxy AI; S Pen support; IP48; side fingerprint"
+  },
+  "OPPO A3": {
+    "Display": "6.67-inch LCD, FHD+ or HD+ by market, 90Hz",
+    "Processor": "Snapdragon 6s 4G Gen 1 / Snapdragon 695 5G (variant-dependent)",
+    "Rear Camera": "50MP main + 2MP portrait/depth (variant-dependent)",
+    "Front Camera": "5MP or 8MP (regional variant)",
+    "Battery": "5100mAh; 45W SUPERVOOC",
+    "Operating System": "ColorOS 14.0",
+    "Connectivity": "4G or 5G by variant / Wi-Fi / Bluetooth",
+    "Other Features": "IP54; side fingerprint; USB-C"
+  },
+  "OPPO A5": {
+    "Display": "6.67-inch LCD, HD+, up to 90Hz",
+    "Processor": "Snapdragon 6s 4G Gen 1 (4G variant)",
+    "Rear Camera": "50MP main + 2MP monochrome",
+    "Front Camera": "5MP",
+    "Battery": "6000mAh typical; 45W SUPERVOOC",
+    "Operating System": "ColorOS 15",
+    "Connectivity": "4G LTE / Wi-Fi 5 / Bluetooth 5.0",
+    "Other Features": "Side fingerprint; USB-C; 3.5mm jack"
+  },
+  "OPPO A6 / 5G": {
+    "Display": "6.75-inch LCD, HD+, up to 120Hz (variant-dependent)",
+    "Processor": "Snapdragon 685 (4G) / Dimensity 6300 (5G)",
+    "Rear Camera": "50MP main + auxiliary sensor (variant-dependent)",
+    "Front Camera": "8MP",
+    "Battery": "7000mAh class; fast charging varies by variant",
+    "Operating System": "ColorOS 15",
+    "Connectivity": "4G or 5G by variant / Wi-Fi / Bluetooth",
+    "Other Features": "IP rating and charging vary by SKU; USB-C"
+  },
+  "OPPO A15": {
+    "Display": "6.52-inch IPS LCD, HD+, 60Hz",
+    "Processor": "MediaTek Helio P35",
+    "Rear Camera": "13MP main + 2MP macro + 2MP depth",
+    "Front Camera": "5MP",
+    "Battery": "4230mAh; 10W wired",
+    "Operating System": "ColorOS 7.2 (Android 10)",
+    "Connectivity": "4G LTE / Wi-Fi 4 / Bluetooth 5.0",
+    "Other Features": "Rear fingerprint; micro-USB; 3.5mm jack"
+  },
+  "OPPO A16": {
+    "Display": "6.52-inch IPS LCD, HD+, 60Hz",
+    "Processor": "MediaTek Helio G35",
+    "Rear Camera": "13MP main + 2MP macro + 2MP depth",
+    "Front Camera": "8MP",
+    "Battery": "5000mAh; 10W wired",
+    "Operating System": "ColorOS 11.1 (Android 11)",
+    "Connectivity": "4G LTE / Wi-Fi 5 / Bluetooth 5.0",
+    "Other Features": "Side fingerprint; USB-C; 3.5mm jack"
+  },
+  "OPPO Reno10": {
+    "Display": "6.7-inch AMOLED, FHD+, 120Hz",
+    "Processor": "MediaTek Dimensity 7050",
+    "Rear Camera": "64MP main + 32MP 2x telephoto + 8MP ultrawide",
+    "Front Camera": "32MP",
+    "Battery": "5000mAh typical; 67W SUPERVOOC",
+    "Operating System": "ColorOS 13.1",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "In-display fingerprint; NFC; USB-C"
+  },
+  "OPPO Reno11": {
+    "Display": "6.7-inch AMOLED, FHD+, 120Hz",
+    "Processor": "MediaTek Dimensity 7050",
+    "Rear Camera": "50MP main + 32MP 2x telephoto + 8MP ultrawide",
+    "Front Camera": "32MP",
+    "Battery": "5000mAh typical; 67W SUPERVOOC",
+    "Operating System": "ColorOS 14",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.3",
+    "Other Features": "In-display fingerprint; NFC; USB-C"
+  },
+  "OPPO Reno12": {
+    "Display": "6.7-inch AMOLED, FHD+, 120Hz",
+    "Processor": "MediaTek Dimensity 7300-Energy",
+    "Rear Camera": "50MP main + 8MP ultrawide + 2MP macro",
+    "Front Camera": "32MP",
+    "Battery": "5000mAh typical; 80W SUPERVOOC",
+    "Operating System": "ColorOS 14.1",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.4",
+    "Other Features": "AI features; in-display fingerprint; NFC; USB-C"
+  },
+  "OPPO Find X7": {
+    "Display": "6.78-inch LTPO AMOLED, 120Hz, 1.5K",
+    "Processor": "MediaTek Dimensity 9300",
+    "Rear Camera": "50MP main + 50MP ultrawide + 64MP periscope telephoto",
+    "Front Camera": "32MP",
+    "Battery": "5000mAh; 100W wired",
+    "Operating System": "ColorOS 14",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.4",
+    "Other Features": "Hasselblad camera system; IP68 (Ultra variant differs)"
+  },
+  "OPPO Find X8": {
+    "Display": "6.59-inch AMOLED, 120Hz",
+    "Processor": "MediaTek Dimensity 9400",
+    "Rear Camera": "50MP main + 50MP ultrawide + 50MP 3x periscope",
+    "Front Camera": "32MP",
+    "Battery": "5630mAh; 80W wired, 50W wireless",
+    "Operating System": "ColorOS 15",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.4",
+    "Other Features": "Hasselblad imaging; IP68/IP69; USB-C"
+  },
+  "OPPO Find X9": {
+    "Display": "6.59-inch AMOLED, 120Hz",
+    "Processor": "MediaTek Dimensity 9500",
+    "Rear Camera": "50MP main + 50MP ultrawide + telephoto (variant dependent)",
+    "Front Camera": "32MP",
+    "Battery": "7025mAh class; 80W wired (market dependent)",
+    "Operating System": "ColorOS 16",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth",
+    "Other Features": "Hasselblad imaging; IP68/IP69; verify regional camera and battery SKU"
+  },
+  "OPPO Find X9 Pro": {
+    "Display": "6.78-inch AMOLED, 120Hz",
+    "Processor": "MediaTek Dimensity 9500",
+    "Rear Camera": "50MP main + 50MP ultrawide + 200MP periscope telephoto",
+    "Front Camera": "50MP",
+    "Battery": "7500mAh class; 80W wired / wireless varies by market",
+    "Operating System": "ColorOS 16",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth",
+    "Other Features": "Hasselblad imaging; IP68/IP69; verify regional charging SKU"
+  },
+  "OPPO Find N3": {
+    "Display": "7.82-inch inner AMOLED 120Hz; 6.31-inch cover AMOLED",
+    "Processor": "Snapdragon 8 Gen 2",
+    "Rear Camera": "48MP main + 48MP ultrawide + 64MP 3x telephoto",
+    "Front Camera": "20MP inner + 32MP cover",
+    "Battery": "4805mAh; 67W wired",
+    "Operating System": "ColorOS 13.2",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.3",
+    "Other Features": "Foldable; side fingerprint; USB-C"
+  },
+  "OPPO Find N5": {
+    "Display": "8.12-inch inner LTPO OLED 120Hz; 6.62-inch cover OLED",
+    "Processor": "Snapdragon 8 Elite",
+    "Rear Camera": "50MP main + 50MP ultrawide + 50MP periscope telephoto",
+    "Front Camera": "8MP inner + 8MP cover",
+    "Battery": "5600mAh; 80W wired, 50W wireless",
+    "Operating System": "ColorOS 15",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth",
+    "Other Features": "Ultra-thin foldable; IPX8/IPX9; side fingerprint"
+  },
+  "OPPO Find N6": {
+    "Display": "Foldable AMOLED inner and cover displays; exact size varies by market",
+    "Processor": "Regional chipset / model configuration must be confirmed",
+    "Rear Camera": "Multi-camera Hasselblad system; exact sensors vary by SKU",
+    "Front Camera": "Front cameras vary by SKU",
+    "Battery": "Battery and charging require regional SKU confirmation",
+    "Operating System": "ColorOS (launch version varies)",
+    "Connectivity": "5G / Wi-Fi / Bluetooth",
+    "Other Features": "Foldable; confirm local model number before publishing detailed figures"
+  },
+  "Xiaomi 13T": {
+    "Display": "6.67-inch AMOLED, 144Hz, 1.5K",
+    "Processor": "MediaTek Dimensity 8200-Ultra",
+    "Rear Camera": "50MP main + 50MP 2x telephoto + 12MP ultrawide",
+    "Front Camera": "20MP",
+    "Battery": "5000mAh; 67W wired",
+    "Operating System": "MIUI 14 / Android 13 (launch)",
+    "Connectivity": "5G / Wi-Fi 6 / Bluetooth 5.4",
+    "Other Features": "IP68; Leica imaging; in-display fingerprint"
+  },
+  "Xiaomi 14": {
+    "Display": "6.36-inch LTPO AMOLED, 120Hz, 1.5K",
+    "Processor": "Snapdragon 8 Gen 3",
+    "Rear Camera": "50MP main + 50MP ultrawide + 50MP 3.2x telephoto",
+    "Front Camera": "32MP",
+    "Battery": "4610mAh; 90W wired, 50W wireless",
+    "Operating System": "HyperOS / Android 14 (launch)",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.4",
+    "Other Features": "Leica optics; IP68; in-display fingerprint"
+  },
+  "Xiaomi 14T": {
+    "Display": "6.67-inch AMOLED, 144Hz, 1.5K",
+    "Processor": "MediaTek Dimensity 8300-Ultra",
+    "Rear Camera": "50MP main + 50MP telephoto + 12MP ultrawide",
+    "Front Camera": "32MP",
+    "Battery": "5000mAh; 67W wired",
+    "Operating System": "HyperOS / Android 14",
+    "Connectivity": "5G / Wi-Fi 6E / Bluetooth 5.4",
+    "Other Features": "Leica imaging; IP68; in-display fingerprint"
+  },
+  "Xiaomi 14T Pro": {
+    "Display": "6.67-inch AMOLED, 144Hz, 1.5K",
+    "Processor": "MediaTek Dimensity 9300+",
+    "Rear Camera": "50MP Light Fusion 900 main + 50MP telephoto + 12MP ultrawide",
+    "Front Camera": "32MP",
+    "Battery": "5000mAh; 120W wired, 50W wireless",
+    "Operating System": "HyperOS / Android 14",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 5.4",
+    "Other Features": "Leica imaging; IP68; in-display fingerprint"
+  },
+  "Xiaomi 15": {
+    "Display": "6.36-inch LTPO AMOLED, 120Hz, 1.5K",
+    "Processor": "Snapdragon 8 Elite",
+    "Rear Camera": "50MP main + 50MP ultrawide + 50MP 2.6x telephoto",
+    "Front Camera": "32MP",
+    "Battery": "5240mAh global; 90W wired, 50W wireless",
+    "Operating System": "HyperOS 2 / Android 15",
+    "Connectivity": "5G / Wi-Fi 7 / Bluetooth 6",
+    "Other Features": "Leica optics; IP68; ultrasonic fingerprint"
+  },
+  "Redmi Note 13 (4G)": {
+    "Display": "6.67-inch AMOLED, 120Hz, FHD+",
+    "Processor": "Snapdragon 685",
+    "Rear Camera": "108MP main + 8MP ultrawide + 2MP macro",
+    "Front Camera": "16MP",
+    "Battery": "5000mAh; 33W wired",
+    "Operating System": "MIUI 14 / Android 13 (launch)",
+    "Connectivity": "4G LTE / Wi-Fi ac / Bluetooth 5.1",
+    "Other Features": "IP54; in-display fingerprint; 3.5mm jack"
+  },
+  "Redmi Note 13 Pro 5G": {
+    "Display": "6.67-inch AMOLED, 120Hz, 1.5K",
+    "Processor": "Snapdragon 7s Gen 2",
+    "Rear Camera": "200MP OIS main + 8MP ultrawide + 2MP macro",
+    "Front Camera": "16MP",
+    "Battery": "5100mAh; 67W wired",
+    "Operating System": "MIUI 14 / Android 13 (launch)",
+    "Connectivity": "5G / Wi-Fi 5 / Bluetooth 5.2",
+    "Other Features": "IP54; in-display fingerprint; Gorilla Glass Victus"
+  },
+  "Redmi Note 14 (4G)": {
+    "Display": "6.67-inch AMOLED, 120Hz, FHD+",
+    "Processor": "MediaTek Helio G99-Ultra",
+    "Rear Camera": "108MP main + 2MP macro + 2MP depth",
+    "Front Camera": "20MP",
+    "Battery": "5500mAh; 33W wired",
+    "Operating System": "HyperOS / Android 14",
+    "Connectivity": "4G LTE / Wi-Fi / Bluetooth",
+    "Other Features": "IP54; in-display fingerprint; 3.5mm jack"
+  },
+  "Redmi Note 14 5G": {
+    "Display": "6.67-inch AMOLED, 120Hz, FHD+",
+    "Processor": "MediaTek Dimensity 7025-Ultra",
+    "Rear Camera": "108MP OIS main + 8MP ultrawide + 2MP macro",
+    "Front Camera": "20MP",
+    "Battery": "5110mAh; 45W wired",
+    "Operating System": "HyperOS / Android 14",
+    "Connectivity": "5G / Wi-Fi ac / Bluetooth 5.3",
+    "Other Features": "IP64; in-display fingerprint; 3.5mm jack"
+  }
+};
+
+function getProductDetails(product) {
+  return { ...(productDetails[product.name] || {}), specs: technicalSpecs[product.name] || {} };
+}
+
+function getProductImage(product, color) {
+  const details = getProductDetails(product);
+  return (details.imageByColor && details.imageByColor[color]) || details.image || "";
+}
+
+function openProductDetails(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const details = getProductDetails(product);
+  const specs = details.specs || {};
+  const selectedColor = getColor(product);
+  const productImage = getProductImage(product, selectedColor);
+  const selectedVariant = document.getElementById(`variant-${product.id}`);
+  const selectedVariantText = selectedVariant ? selectedVariant.options[selectedVariant.selectedIndex].textContent.trim() : "See available options";
+  const specNames = ["RAM & Storage", "Display", "Processor", "Rear Camera", "Front Camera", "Battery", "Operating System", "Connectivity", "Other Features"];
+  const imageMarkup = productImage
+    ? `<img src="${productImage}" alt="${product.name} in ${selectedColor}" class="product-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : "";
+
+  document.getElementById("detailsTitle").textContent = product.name;
+  document.getElementById("productDetailsContent").innerHTML = `
+    <div class="details-layout">
+      <div class="details-image">
+        ${imageMarkup}
+        <div class="device" style="${productImage ? 'display:none' : ''}"><span class="camera"></span></div>
+      </div>
+      <div>
+        <small>${product.brand.toUpperCase()} · ${product.series.toUpperCase()}</small>
+        <h3 style="font:24px Georgia;margin:10px 0">${product.name}</h3>
+        <p class="notice">${product.range} collection</p>
+        <div class="details-specs">
+          ${specNames.map(name => `
+            <div class="details-spec"><small>${name.toUpperCase()}</small><strong>${name === "RAM & Storage" ? selectedVariantText : (specs[name] || "Not verified for this exact regional variant")}</strong></div>
+          `).join("")}
+        </div>
+        <p class="notice">Specifications are based on published model information. Features, network bands and memory configurations may vary by regional model number. Choose the RAM/storage option on the product card before adding this phone to your cart.</p>
+        <div class="details-actions">
+          <button class="add" onclick="addFromDetails(${product.id})">ADD TO CART</button>
+          <button class="buy" onclick="buyFromDetails(${product.id})">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("productDetailsModal").style.display = "flex";
+}
+
+function addFromDetails(id) {
+  closeModal("productDetailsModal");
+  addToCart(id);
+}
+
+function buyFromDetails(id) {
+  closeModal("productDetailsModal");
+  buyNow(id);
+}
+
+/* CART STORAGE */
+
+let selectedBrand = "All";
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("iontechCart") || "[]");
+
+  if (!Array.isArray(cart)) {
+    cart = [];
+  }
+} catch (e) {
+  cart = [];
+}
+
+const peso = n => "₱" + Number(n).toLocaleString("en-PH");
+
+/* DISPLAY PRODUCTS */
+
+function renderProducts() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const range = document.getElementById("range").value;
+  const sort = document.getElementById("sort").value;
+
+  let list = products.filter(p =>
+    (selectedBrand === "All" || p.brand === selectedBrand) &&
+    (range === "all" || p.range === range) &&
+    (p.name + " " + p.brand + " " + p.series)
+      .toLowerCase()
+      .includes(q)
+  );
+
+  const lowestPrice = p =>
+    Math.min(...p.variants.map(v => v[1]).filter(v => v !== null));
+
+  if (sort === "low") {
+    list.sort((a, b) => lowestPrice(a) - lowestPrice(b));
+  }
+
+  if (sort === "high") {
+    list.sort((a, b) => lowestPrice(b) - lowestPrice(a));
+  }
+
+  const container = document.getElementById("products");
+
+  if (!list.length) {
+    container.innerHTML = "<p>No matching smartphones found.</p>";
+    return;
+  }
+
+  container.innerHTML = list.map(p => `
+    <article class="product">
+
+      <div class="product-visual" role="button" tabindex="0" aria-label="View ${p.name} details" onclick="openProductDetails(${p.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetails(${p.id})}">
+        ${getProductImage(p, p.colors[0])
+          ? `<img class="product-photo" src="${getProductImage(p, p.colors[0])}" alt="${p.name} in ${p.colors[0]}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+          : ""}
+        <div class="device" style="${getProductImage(p, p.colors[0]) ? 'display:none' : ''}">
+          <span class="camera"></span>
+        </div>
+      </div>
+
+      <small>${p.brand.toUpperCase()} · ${p.series.toUpperCase()}</small>
+
+      <h3 class="product-name">
+        <button
+          class="product-name-button"
+          type="button"
+          onclick="openProductDetails(${p.id})"
+          aria-label="View ${p.name} specifications"
+        >${p.name}</button>
+      </h3>
+
+      <p>Smartphone · ${p.range} collection</p>
+
+      <label>Available Colors</label>
+
+      <div class="color-list" id="colors-${p.id}">
+        ${p.colors.map((c, i) => `
+          <button
+            class="color-option ${i === 0 ? "active" : ""}"
+            type="button"
+            data-color="${c}"
+            title="${c}"
+            aria-label="${c}"
+            onclick="selectColor(${p.id},this)"
+          >
+            <span
+              class="color-dot"
+              style="background:${colorHex(c)}"
+            ></span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="selected-color-name" id="selected-color-${p.id}">
+        Selected: ${p.colors[0]}
+      </div>
+
+      <label>RAM and Storage</label>
+
+      <select id="variant-${p.id}" onchange="updatePrice(${p.id})">
+        ${p.variants.map((v, i) => `
+          <option value="${i}">${v[0]}</option>
+        `).join("")}
+      </select>
+
+      <div class="price-row">
+        <span class="price" id="price-${p.id}">
+          ${p.variants[0][1] === null
+            ? "Contact for price"
+            : peso(p.variants[0][1])}
+        </span>
+      </div>
+
+      <div class="product-actions">
+        <button class="add" onclick="addToCart(${p.id})">
+          ADD TO CART
+        </button>
+
+        <button class="buy" onclick="buyNow(${p.id})">
+          BUY NOW
+        </button>
+      </div>
+
+    </article>
+  `).join("");
+
+  observeReveals();
+}
+
+/* COLOR SELECTION */
+
+function selectColor(id, button) {
+  document
+    .querySelectorAll("#colors-" + id + " .color-option")
+    .forEach(x => x.classList.remove("active"));
+
+  button.classList.add("active");
+
+  document.getElementById("selected-color-" + id).textContent =
+    "Selected: " + button.dataset.color;
+
+  const product = products.find(p => p.id === id);
+  const visual = document.querySelector(`#products .product-visual[aria-label="View ${product.name} details"]`);
+  if (product && visual) {
+    const image = getProductImage(product, button.dataset.color);
+    let photo = visual.querySelector(".product-photo");
+    let device = visual.querySelector(".device");
+
+    if (image) {
+      if (!photo) {
+        photo = document.createElement("img");
+        photo.className = "product-photo";
+        visual.insertBefore(photo, device);
+      }
+      photo.src = image;
+      photo.alt = `${product.name} in ${button.dataset.color}`;
+      photo.style.display = "block";
+      if (device) device.style.display = "none";
+      photo.onerror = function() {
+        this.style.display = "none";
+        if (device) device.style.display = "flex";
+      };
+    } else if (photo) {
+      photo.style.display = "none";
+      if (device) device.style.display = "flex";
+    }
+  }
+}
+
+function getColor(product) {
+  return document.querySelector(
+    "#colors-" + product.id + " .color-option.active"
+  )?.dataset.color || product.colors[0];
+}
+
+/* UPDATE PRICE */
+
+function updatePrice(id) {
+  const product = products.find(p => p.id === id);
+
+  const variant = product.variants[
+    Number(document.getElementById("variant-" + id).value)
+  ];
+
+  document.getElementById("price-" + id).textContent =
+    variant[1] === null ? "Contact for price" : peso(variant[1]);
+}
+
+/* BRAND FILTER */
+
+function setBrand(brand, element) {
+  selectedBrand = brand;
+
+  document.querySelectorAll(".brand-chip").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  element.classList.add("active");
+
+  renderProducts();
+}
+
+function chooseBrand(brand) {
+  const element = [...document.querySelectorAll(".brand-chip")]
+    .find(button => button.textContent.trim() === brand);
+
+  if (element) {
+    setBrand(brand, element);
+  }
+}
+
+/* SAVE CART */
+
+function saveCart() {
+  try {
+    localStorage.setItem("iontechCart", JSON.stringify(cart));
+  } catch (e) {}
+
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum, item) => sum + item.qty, 0);
+}
+
+/* ADD PRODUCT TO CART */
+
+function addProductToCart(id) {
+  const product = products.find(p => p.id === id);
+
+  const variantIndex = Number(
+    document.getElementById("variant-" + id).value
+  );
+
+  const variant = product.variants[variantIndex];
+  const color = getColor(product);
+
+  if (variant[1] === null) {
+    alert("Price for this variant is not yet available.");
+    return false;
+  }
+
+  const existing = cart.find(item =>
+    item.id === id &&
+    item.variantIndex === variantIndex &&
+    item.color === color
+  );
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({
+      id,
+      qty: 1,
+      variantIndex,
+      variantLabel: variant[0],
+      color,
+      price: variant[1]
+    });
+  }
+
+  saveCart();
+  return true;
+}
+
+function addToCart(id) {
+  if (addProductToCart(id)) {
+    alert(
+      products.find(p => p.id === id).name +
+      " has been added to your cart."
+    );
+  }
+}
+
+/* BUY NOW */
+
+function buyNow(id) {
+  if (!addProductToCart(id)) return;
+
+  renderCart();
+  closeModal("cartModal");
+  renderCheckoutSummary();
+
+  document.getElementById("checkoutModal").style.display = "flex";
+}
+
+/* OPEN CART */
+
+function openCart() {
+  renderCart();
+
+  document.getElementById("cartModal").style.display = "flex";
+}
+
+/* DISPLAY CART ITEMS */
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    container.innerHTML =
+      '<div class="empty">Your cart is empty.</div>';
+
+    document.getElementById("cartTotal").textContent = peso(0);
+    return;
+  }
+
+  container.innerHTML = cart.map((item, index) => {
+    const product = products.find(p => p.id === item.id);
+
+    return `
+      <div class="cart-item">
+
+        <div>
+          <strong>${product ? product.name : "Product"}</strong>
+
+          <br>${item.variantLabel || ""}
+
+          <br>Color: ${item.color || "Default"}
+
+          <br>Quantity: ${item.qty}
+
+          <br>
+
+          <button
+            onclick="changeQty(${index},-1)"
+            style="border:0;background:none;cursor:pointer"
+          >−</button>
+
+          <button
+            onclick="changeQty(${index},1)"
+            style="border:0;background:none;cursor:pointer"
+          >+</button>
+
+          <button
+            onclick="removeCartItem(${index})"
+            style="border:0;background:none;color:#987b68;cursor:pointer"
+          >Remove</button>
+        </div>
+
+        <strong>${peso(item.price * item.qty)}</strong>
+
+      </div>
+    `;
+  }).join("");
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
+
+  document.getElementById("cartTotal").textContent = peso(total);
+}
+
+/* CHANGE QUANTITY */
+
+function changeQty(index, amount) {
+  if (!cart[index]) return;
+
+  cart[index].qty += amount;
+
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+/* REMOVE CART ITEM */
+
+function removeCartItem(index) {
+  cart.splice(index, 1);
+
+  saveCart();
+  renderCart();
+}
+
+/* CHECKOUT */
+
+function checkout() {
+  if (!cart.length) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  closeModal("cartModal");
+  renderCheckoutSummary();
+
+  document.getElementById("checkoutModal").style.display = "flex";
+}
+
+/* CHECKOUT SUMMARY */
+
+function renderCheckoutSummary() {
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
+
+  document.getElementById("checkoutSummary").innerHTML = `
+    <div style="background:#f5f0e7;padding:15px;margin-bottom:18px">
+
+      <strong>Order Summary</strong>
+
+      ${cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+
+        return `
+          <p style="font-size:12px;line-height:1.6">
+            ${product ? product.name : "Product"}
+            · ${item.variantLabel}
+            · ${item.color}
+            × ${item.qty}
+
+            <br>
+
+            <strong>${peso(item.price * item.qty)}</strong>
+          </p>
+        `;
+      }).join("")}
+
+      <hr>
+
+      <div style="display:flex;justify-content:space-between">
+        <strong>Total</strong>
+        <strong>${peso(total)}</strong>
+      </div>
+
+    </div>
+  `;
+}
+
+/* PLACE SAMPLE ORDER */
+
+function placeOrder(event) {
+  event.preventDefault();
+
+  if (!cart.length) {
+    alert("Your cart is empty.");
+    closeModal("checkoutModal");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value;
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.qty,
+    0
+  );
+
+  alert(
+    "Thank you, " + name +
+    "! Your sample order total is " + peso(total) +
+    ". This is a demonstration only."
+  );
+
+  cart = [];
+
+  saveCart();
+
+  event.target.reset();
+
+  closeModal("checkoutModal");
+
+  document.getElementById("checkoutSummary").innerHTML = "";
+}
+
+/* ACCOUNT */
+
+function openLogin() {
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function loginDemo(event) {
+  event.preventDefault();
+
+  alert(
+    "Demo sign-in submitted. Real account authentication is not connected."
+  );
+
+  event.target.reset();
+
+  closeModal("loginModal");
+}
+
+/* CLOSE MODALS */
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+document.querySelectorAll(".overlay").forEach(overlay => {
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) {
+      overlay.style.display = "none";
+    }
+  });
+});
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: .08
+});
+
+function observeReveals() {
+  document.querySelectorAll(".product:not(.reveal)").forEach(element => {
+    element.classList.add("reveal");
+    observer.observe(element);
+  });
+}
+
+document.querySelectorAll(
+  ".home-intro,.category-section,.brand-showcase," +
+  ".promo-banner,.section-head,.benefit,.about-inner"
+).forEach(element => {
+  element.classList.add("reveal");
+  observer.observe(element);
+});
+
+/* INITIALIZE WEBSITE */
+
+renderProducts();
+saveCart();
+
+</script>
+
+</body>
+</html>
